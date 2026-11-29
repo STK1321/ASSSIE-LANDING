@@ -86,5 +86,5 @@ export const qrlibre: QrLibreContent = {
   ],
   repo: "https://github.com/ASSSIE-SAS/qr-libre",
   download: "https://github.com/ASSSIE-SAS/qr-libre/releases",
-  downloadNote: "Versión de prueba para Android, fuera de Play Store. No detecta pagos todavía."
+  downloadNote: "Versión de prueba para Android, fuera de Play Store. Reconoce los avisos de Nequi por Bre-B; los demás bancos están pendientes."
 };
