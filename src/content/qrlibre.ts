@@ -29,7 +29,7 @@ export const qrlibre: QrLibreContent = {
   name: "QR Libre",
   tagline: "Tu pago suena. Tu negocio sigue.",
   status: "En construcción",
-  updated: "2026-11-28",
+  updated: "2026-12-02",
   what: [
     "Va a avisar en voz alta cuando entre un pago, sin que tengas que mirar la pantalla.",
     "Va a leer solo los avisos de pago de las apps que tú decidas activar.",
@@ -81,7 +81,7 @@ export const qrlibre: QrLibreContent = {
     {
       question: "¿Qué pasa con mis datos?",
       answer:
-        "Van a quedar en tu teléfono. La app no va a enviar el contenido de los mensajes a ningún servidor y no va a pedir cuenta."
+        "Van a quedar en tu teléfono. La app no va a enviar el contenido de los mensajes a ningún servidor y no va a pedir cuenta. Si emparejas un segundo teléfono o una pantalla, solo el monto del pago y la app de origen salen por Bluetooth, cifrados; el texto nunca sale del teléfono."
     }
   ],
   repo: "https://github.com/ASSSIE-SAS/qr-libre",

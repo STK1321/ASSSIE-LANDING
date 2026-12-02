@@ -4,7 +4,7 @@ import { qrlibre } from "@/content/qrlibre";
 import { site } from "@/content/site";
 
 const canonical = `${site.url}/qr-libre/privacidad`;
-const updatedLabel = "19 de noviembre de 2026";
+const updatedLabel = "2 de diciembre de 2026";
 const whatsappHref = `https://wa.me/${site.whatsapp.replace(/\D/g, "")}`;
 const whatsappLabel = "+57 318 693 3354";
 ---
@@ -18,7 +18,7 @@ const whatsappLabel = "+57 318 693 3354";
       <div class="reveal space-y-6">
         <div role="note" class="max-w-[68ch] rounded-medium bg-card px-5 py-4 sm:px-6">
           <p class="text-sm font-semibold leading-relaxed text-text">
-            Esta política aplica cuando la app esté publicada; hoy QR Libre está en construcción.
+            Esta política aplica a la versión de prueba y a la versión publicada. Hoy QR Libre está en construcción.
           </p>
         </div>
         <p class="text-xs font-medium uppercase tracking-[0.2em] text-muted">QR Libre</p>
@@ -26,7 +26,8 @@ const whatsappLabel = "+57 318 693 3354";
           Privacidad de QR Libre
         </h1>
         <p class="max-w-[65ch] text-lg leading-relaxed text-muted">
-          Qué va a leer la app, qué va a guardar y qué no va a hacer. Todo va a quedar en tu teléfono.
+          Qué va a leer la app, qué va a guardar y qué no va a hacer. El texto de tus avisos queda en tu teléfono; si
+          emparejas otro dispositivo, solo el monto del pago y la app de origen salen por Bluetooth cifrados.
         </p>
         <p class="text-sm text-muted">
           Última actualización: <time datetime={qrlibre.updated}>{updatedLabel}</time>
@@ -61,6 +62,18 @@ const whatsappLabel = "+57 318 693 3354";
         </div>
 
         <div class="reveal space-y-4">
+          <h2 class="font-display text-2xl font-semibold tracking-[-0.01em] text-text sm:text-3xl">Qué sale del teléfono</h2>
+          <p class="max-w-[68ch] text-base leading-relaxed text-muted">
+            Si emparejas un segundo teléfono o una pantalla externa, la app envía por Bluetooth solo el monto del pago y
+            la app de origen. El frame va cifrado con AES-128-GCM y un contador que impide repetirlo.
+          </p>
+          <p class="max-w-[68ch] text-base leading-relaxed text-muted">
+            Nunca sale el título ni el cuerpo de la notificación. La app no tiene permiso de internet y no envía nada a
+            un servidor.
+          </p>
+        </div>
+
+        <div class="reveal space-y-4">
           <h2 class="font-display text-2xl font-semibold tracking-[-0.01em] text-text sm:text-3xl">Qué no va a hacer</h2>
           <ul class="max-w-[68ch] space-y-4 text-base leading-relaxed text-muted">
             <li class="flex gap-3">
@@ -73,7 +86,7 @@ const whatsappLabel = "+57 318 693 3354";
             </li>
             <li class="flex gap-3">
               <span class="mt-3 block h-px w-4 shrink-0 bg-muted/40" aria-hidden="true"></span>
-              <span>No va a enviar el contenido de los mensajes a un servidor.</span>
+              <span>No va a enviar el contenido de los mensajes a un servidor ni a otro dispositivo sin cifrar.</span>
             </li>
           </ul>
         </div>
