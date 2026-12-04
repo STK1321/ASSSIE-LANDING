@@ -29,6 +29,14 @@ npm run dev
 - `npm run check:site` — solo la verificación, sin rebuild.
 - `npm run lint` — `astro check` (tipos y diagnósticos de Astro).
 
+## Configuración (variables de entorno)
+
+El botón de descarga de `/qr-libre` apunta directo al APK. Podés cambiar la URL en cada despliegue sin tocar código:
+
+- `PUBLIC_APK_URL` — URL directa del `.apk`. Si no se define, se usa el APK firmado por defecto (`DEFAULT_APK_URL` en `src/content/qrlibre.ts`).
+
+En local, copiá `.env.example` a `.env` y ajustá el valor. En el proveedor de despliegue, definí `PUBLIC_APK_URL` como variable de entorno del build. Es una variable `PUBLIC_`, así que termina incluida en el HTML generado; es una URL pública, no un secreto.
+
 ## Verificación
 
 `npm run verify` compila y después corre `scripts/check-site.mjs`, un script de Node sin dependencias que revisa la salida construida:
