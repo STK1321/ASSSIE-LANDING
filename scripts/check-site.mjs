@@ -144,6 +144,15 @@ mustContain("qr-libre status", product, "En construcción");
 mustContain("qr-libre limits", product, "no confirma");
 mustContain("qr-libre nav prefix", product, 'href="/#herramientas"');
 mustNotContain("qr-libre", product, 'href="#herramientas"');
+// The download button must point straight at a .apk asset, not the releases
+// page. PUBLIC_APK_URL is optional; when the build/deploy sets it, assert the
+// rendered href matches that value exactly.
+const apkFromEnv = process.env.PUBLIC_APK_URL?.trim();
+const apkHref = (product.match(/href="([^"]+\.apk)"/) || [])[1];
+if (!apkHref) failures.push("qr-libre direct apk: download button does not link to a .apk asset");
+else if (apkFromEnv && apkHref !== apkFromEnv)
+  failures.push(`qr-libre direct apk: expected ${apkFromEnv}, found ${apkHref}`);
+mustNotContain("qr-libre", product, 'href="https://github.com/ASSSIE-SAS/qr-libre/releases"');
 
 const productBlocks = [...product.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
 const app = productBlocks.find((b) => b["@type"] === "SoftwareApplication");
