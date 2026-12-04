@@ -38,7 +38,7 @@ export const qrlibre: QrLibreContent = {
   name: "QR Libre",
   tagline: "Tu pago suena. Tu negocio sigue.",
   status: "En construcción",
-  updated: "2026-12-02",
+  updated: "2026-12-04",
   what: [
     "Va a avisar en voz alta cuando entre un pago, sin que tengas que mirar la pantalla.",
     "Va a leer solo los avisos de pago de las apps que tú decidas activar.",
