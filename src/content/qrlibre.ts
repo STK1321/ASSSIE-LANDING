@@ -30,7 +30,7 @@ export type QrLibreContent = {
 // with PUBLIC_APK_URL so a new build ships without editing code. The default
 // points at the current signed release.
 const DEFAULT_APK_URL =
-  "https://github.com/ASSSIE-SAS/qr-libre/releases/download/v0.6.0-android/QR-Libre-0.6.0-signed.apk";
+  "https://github.com/ASSSIE-SAS/qr-libre/releases/download/v0.7.0-android/QR-Libre-0.7.0-signed.apk";
 
 const apkUrl = import.meta.env.PUBLIC_APK_URL?.trim() || DEFAULT_APK_URL;
 
@@ -38,7 +38,7 @@ export const qrlibre: QrLibreContent = {
   name: "QR Libre",
   tagline: "Tu pago suena. Tu negocio sigue.",
   status: "En construcción",
-  updated: "2026-12-04",
+  updated: "2026-12-05",
   what: [
     "Va a avisar en voz alta cuando entre un pago, sin que tengas que mirar la pantalla.",
     "Va a leer solo los avisos de pago de las apps que tú decidas activar.",
@@ -95,5 +95,5 @@ export const qrlibre: QrLibreContent = {
   ],
   repo: "https://github.com/ASSSIE-SAS/qr-libre",
   download: apkUrl,
-  downloadNote: "Versión de prueba para Android, fuera de Play Store. Reconoce los avisos de Nequi por Bre-B; los demás bancos están pendientes."
+  downloadNote: "Versión 0.7.0 de prueba para Android, fuera de Play Store. La validación por correo es opcional; sin activarla, todo queda en el teléfono."
 };
