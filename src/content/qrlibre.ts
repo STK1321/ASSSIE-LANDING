@@ -8,9 +8,18 @@ export type QrLibreFaqItem = {
   answer: string;
 };
 
+export type QrLibreDownload = {
+  edition: "Full" | "Lite";
+  title: string;
+  detail: string;
+  url: string;
+  note: string;
+};
+
 export type QrLibreContent = {
   name: string;
   tagline: string;
+  version: string;
   status: string;
   updated: string;
   what: string[];
@@ -18,82 +27,132 @@ export type QrLibreContent = {
   how: QrLibreStep[];
   faq: QrLibreFaqItem[];
   repo: string;
-  download: string;
+  downloads: QrLibreDownload[];
   downloadNote: string;
 };
 
-// A test build exists (GitHub pre-release). Payment detection does not, so the
-// detection copy stays in the commitment tense ("va a…") and never claims
-// behaviour that a real build performs today.
+// Two signed builds exist (full and lite, 0.8.1). The copy below describes
+// what the apps do today: the notification listener in the full edition, the
+// email-only path in lite, the voice, the closed-app watch and the in-app
+// update notice. Override the assets at build/deploy time without editing code.
+const RELEASES = "https://github.com/ASSSIE-SAS/qr-libre/releases/download";
+const VERSION = "0.8.1";
 
-// Direct APK asset shown by the download button. Override at build/deploy time
-// with PUBLIC_APK_URL so a new build ships without editing code. The default
-// points at the current signed release.
-const DEFAULT_APK_URL =
-  "https://github.com/ASSSIE-SAS/qr-libre/releases/download/v0.7.0-android/QR-Libre-0.7.0-signed.apk";
-
-const apkUrl = import.meta.env.PUBLIC_APK_URL?.trim() || DEFAULT_APK_URL;
+const fullUrl =
+  import.meta.env.PUBLIC_APK_URL?.trim() ||
+  `${RELEASES}/v${VERSION}-android/QR-Libre-${VERSION}-signed.apk`;
+const liteUrl =
+  import.meta.env.PUBLIC_APK_LITE_URL?.trim() ||
+  `${RELEASES}/v${VERSION}-lite-android/QR-Libre-Lite-${VERSION}-signed.apk`;
 
 export const qrlibre: QrLibreContent = {
   name: "QR Libre",
   tagline: "Tu pago suena. Tu negocio sigue.",
-  status: "En construcción",
-  updated: "2026-12-05",
+  version: VERSION,
+  status: `En pruebas · ${VERSION}`,
+  updated: "2026-12-07",
   what: [
-    "Va a avisar en voz alta cuando entre un pago, sin que tengas que mirar la pantalla.",
-    "Va a leer solo los avisos de pago de las apps que tú decidas activar.",
-    "Va a funcionar sin cuenta, sin anuncios y sin mensualidad."
+    "Avisa en voz alta el monto de cada pago, sin que tengas que mirar el teléfono.",
+    "La edición full lee solo los avisos de las apps que actives. La edición lite no lee notificaciones: trabaja únicamente con el correo del banco.",
+    "Sigue anunciando con la pantalla apagada y la app cerrada; se reanuda al abrir y después de reiniciar el teléfono.",
+    "Guarda el historial en el teléfono y muestra el total del día, que puedes ocultar con un toque.",
+    "Funciona sin cuenta, sin anuncios y sin mensualidad."
   ],
   notWhat: [
-    "El aviso sirve para que te enteres, pero no confirma pagos: esa confirmación la da el banco.",
-    "No se conecta a ninguna cuenta bancaria ni consulta tus movimientos.",
-    "No reemplaza el comprobante del banco."
+    "No confirma pagos: un aviso del banco o un correo son una observación, no una confirmación.",
+    "No se conecta a tu cuenta bancaria ni consulta saldos o movimientos.",
+    "No reemplaza el comprobante del banco: el comprobante y el saldo siguen siendo los de tu banco.",
+    "No sube el texto de tus notificaciones. Si activas la validación por correo, la app solo lee las observaciones que ya llegaron por correo."
   ],
   how: [
     {
-      title: "Activas los avisos que te importan",
+      title: "Elige cómo te avisan",
       detail:
-        "Cuando la instales, vas a darle acceso a las notificaciones y a elegir las apps de pago que usas. Nada más."
+        "Si el banco te avisa por notificación, usa la full. Si te avisa solo por correo, usa la lite. Puedes tener las dos instaladas: son paquetes distintos y cada una guarda su historial."
     },
     {
-      title: "El banco avisa y la app lo entiende",
+      title: "Da el permiso o vincula el correo",
       detail:
-        "El aviso de pago llega al teléfono como siempre. QR Libre lo va a leer y a resumir: cuánto entró y de dónde."
+        "En la full, activas el acceso a notificaciones y eliges las apps de pago. En la lite —o en la full con validación por correo— escribes el correo del comercio, recibes un código de 6 dígitos y vinculas el teléfono."
     },
     {
-      title: "El teléfono lo dice en voz alta",
+      title: "Reenvía los correos del banco",
       detail:
-        "La app va a sonar y a decir el monto. Tú sigues atendiendo, sin abrir otra pantalla."
+        "Para el camino por correo, reenvía cada aviso a tu dirección de ingesta o arma una regla automática en Gmail. La app te muestra esa dirección en Validación, con un botón para copiarla."
+    },
+    {
+      title: "El teléfono lo dice",
+      detail:
+        "La app consulta cada 5 s enchufada (15 s con batería), dice el monto en voz alta y lo guarda en Historial. Si hay una versión nueva, te avisa con un botón para descargarla."
     }
   ],
   faq: [
     {
-      question: "¿QR Libre ya se puede descargar?",
+      question: "¿Por qué hay dos apps?",
       answer:
-        "Hay una versión de prueba en GitHub, fuera de Play Store. El código es abierto y esta página muestra la fecha del último cambio."
+        "La full escucha las notificaciones del teléfono y también puede usar el correo. La lite trabaja solo con el correo: no lee notificaciones, no pide ese permiso y no muestra el aviso de acceso a datos sensibles de Play Protect. Se instalan al lado y cada una guarda su historial."
     },
     {
-      question: "¿Necesito una cuenta o pagar una mensualidad?",
+      question: "¿Cuál me conviene?",
       answer:
-        "No. QR Libre va a ser gratis y no va a pedir cuenta. El código también va a ser abierto: cuando esté publicado, cualquiera va a poder leerlo, auditarlo y usarlo."
+        "Si el banco o la billetera te avisa por notificación (Nequi, Bancolombia, Daviplata), usa la full. Si el aviso te llega por correo y lo puedes reenviar, usa la lite."
+    },
+    {
+      question: "¿Cómo llega un pago por correo a la app?",
+      answer:
+        "Vinculas el teléfono con el correo del comercio usando un código de 6 dígitos. Después reenvías los avisos del banco a tu dirección de ingesta, o armas una regla en Gmail. La app los consulta y los dice en voz alta."
+    },
+    {
+      question: "¿La lite lee mis notificaciones?",
+      answer:
+        "No. La lite no declara el acceso a notificaciones ni el servicio que las lee. Solo consulta las observaciones que ya llegaron por correo."
     },
     {
       question: "¿Se conecta a mi cuenta bancaria?",
       answer:
-        "No. No se conecta a ninguna cuenta bancaria ni consulta movimientos. Solo va a leer los avisos de pago que ya llegan al teléfono, de las apps que tú actives."
+        "No. No se conecta a ninguna cuenta bancaria ni consulta movimientos. La full lee los avisos que ya llegan al teléfono; la lite lee los correos que tú reenvías."
     },
     {
       question: "¿Reemplaza el comprobante del banco?",
       answer:
-        "No. QR Libre solo va a avisar que entró un pago. El comprobante y el saldo siguen siendo los de tu banco: la app no los reemplaza ni los confirma."
+        "No. QR Libre solo avisa que entró un pago. El comprobante y el saldo siguen siendo los del banco: la app no los reemplaza ni los confirma."
     },
     {
       question: "¿Qué pasa con mis datos?",
       answer:
-        "Van a quedar en tu teléfono. La app no va a enviar el contenido de los mensajes a ningún servidor y no va a pedir cuenta. Si emparejas un segundo teléfono o una pantalla, solo el monto del pago y la app de origen salen por Bluetooth, cifrados; el texto nunca sale del teléfono."
+        "Los avisos y el historial quedan en tu teléfono. La app nunca sube el texto de tus notificaciones. Para la validación por correo se guarda un token revocable en el Keystore, y el servidor guarda las observaciones que ya llegaron por correo. La consulta de versión no lleva datos personales."
+    },
+    {
+      question: "¿Se actualiza sola?",
+      answer:
+        "No se instala nada sin que tú lo hagas. Al abrir, la app consulta si hay una versión nueva y te muestra un aviso con el botón de descarga de tu edición."
+    },
+    {
+      question: "¿Necesito una cuenta o pagar?",
+      answer:
+        "No. QR Libre es gratis, sin cuenta y sin anuncios. El código es abierto (MIT)."
     }
   ],
   repo: "https://github.com/ASSSIE-SAS/qr-libre",
-  download: apkUrl,
-  downloadNote: "Versión 0.7.0 de prueba para Android, fuera de Play Store. La validación por correo es opcional; sin activarla, todo queda en el teléfono."
+  downloads: [
+    {
+      edition: "Full",
+      title: "QR Libre 0.8.1 (full)",
+      detail:
+        "Escucha las notificaciones del teléfono y también puede anunciar los pagos que llegan por correo.",
+      url: fullUrl,
+      note:
+        "Android 8.0 o superior. Play Protect muestra el aviso de acceso a datos sensibles porque lee notificaciones."
+    },
+    {
+      edition: "Lite",
+      title: "QR Libre Lite 0.8.1",
+      detail:
+        "Solo correo. No lee notificaciones ni pide ese permiso, así que no muestra el aviso de acceso a datos sensibles.",
+      url: liteUrl,
+      note: "Se instala al lado de la full: paquete co.asssie.qrlibre.lite."
+    }
+  ],
+  downloadNote:
+    "APK firmada, fuera de Play Store. Si venías de una compilación de depuración, desinstala antes de instalar."
 };

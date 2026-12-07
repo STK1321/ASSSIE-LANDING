@@ -140,18 +140,22 @@ else if (website.url !== ORIGIN || website.name !== "ASSSIE") failures.push("Web
 const product = pages.get("qr-libre/index.html") ?? "";
 mustContain("qr-libre canonical", product, `<link rel="canonical" href="${ORIGIN}/qr-libre">`);
 mustContain("qr-libre h1", product, "<h1");
-mustContain("qr-libre status", product, "En construcción");
-mustContain("qr-libre limits", product, "no confirma");
+mustContain("qr-libre status", product, "En pruebas");
+mustContain("qr-libre limits", product, "No confirma");
 mustContain("qr-libre nav prefix", product, 'href="/#herramientas"');
 mustNotContain("qr-libre", product, 'href="#herramientas"');
 // The download button must point straight at a .apk asset, not the releases
 // page. PUBLIC_APK_URL is optional; when the build/deploy sets it, assert the
 // rendered href matches that value exactly.
+const apkHrefs = [...product.matchAll(/href="([^"]+\.apk)"/g)].map((match) => match[1]);
+if (apkHrefs.length < 2) failures.push("qr-libre direct apk: expected the full and lite .apk assets");
 const apkFromEnv = process.env.PUBLIC_APK_URL?.trim();
-const apkHref = (product.match(/href="([^"]+\.apk)"/) || [])[1];
-if (!apkHref) failures.push("qr-libre direct apk: download button does not link to a .apk asset");
-else if (apkFromEnv && apkHref !== apkFromEnv)
-  failures.push(`qr-libre direct apk: expected ${apkFromEnv}, found ${apkHref}`);
+const liteFromEnv = process.env.PUBLIC_APK_LITE_URL?.trim();
+if (apkFromEnv && apkHrefs[0] !== apkFromEnv)
+  failures.push(`qr-libre full apk: expected ${apkFromEnv}, found ${apkHrefs[0]}`);
+if (liteFromEnv && !apkHrefs.includes(liteFromEnv))
+  failures.push(`qr-libre lite apk: expected ${liteFromEnv}`);
+mustNotContain("qr-libre full tag", product, "v0.7.0");
 mustNotContain("qr-libre", product, 'href="https://github.com/ASSSIE-SAS/qr-libre/releases"');
 
 const productBlocks = [...product.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
@@ -165,7 +169,7 @@ else {
 }
 const productFaq = productBlocks.find((b) => b["@type"] === "FAQPage");
 if (!productFaq) failures.push("qr-libre: no FAQPage schema");
-else if (productFaq.mainEntity?.length !== 5) failures.push(`qr-libre FAQPage has ${productFaq.mainEntity?.length ?? 0} questions`);
+else if (productFaq.mainEntity?.length !== 9) failures.push(`qr-libre FAQPage has ${productFaq.mainEntity?.length ?? 0} questions`);
 const breadcrumb = productBlocks.find((b) => b["@type"] === "BreadcrumbList");
 if (!breadcrumb) failures.push("qr-libre: no BreadcrumbList schema");
 else if (breadcrumb.itemListElement?.length !== 2) failures.push("BreadcrumbList must have exactly two ListItems");
