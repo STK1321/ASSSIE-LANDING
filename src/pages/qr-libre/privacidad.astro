@@ -4,13 +4,18 @@ import { qrlibre } from "@/content/qrlibre";
 import { site } from "@/content/site";
 
 const canonical = `${site.url}/qr-libre/privacidad`;
-const updatedLabel = "4 de diciembre de 2026";
+const updatedLabel = new Intl.DateTimeFormat("es-CO", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+  timeZone: "UTC",
+}).format(new Date(`${qrlibre.updated}T00:00:00Z`));
 const whatsappHref = `https://wa.me/${site.whatsapp.replace(/\D/g, "")}`;
 const whatsappLabel = "+57 318 693 3354";
 ---
 <ProductLayout
   title="Privacidad de QR Libre | ASSSIE"
-  description="Qué va a leer y guardar QR Libre, qué no va a hacer y cómo revocar el permiso de notificaciones en Android."
+  description="Qué lee y guarda QR Libre en sus ediciones full y lite, qué no hace y cómo revocar el acceso a notificaciones en Android."
   canonical={canonical}
 >
   <section class="py-14 sm:py-16">
@@ -18,7 +23,7 @@ const whatsappLabel = "+57 318 693 3354";
       <div class="reveal space-y-6">
         <div role="note" class="max-w-[68ch] rounded-medium bg-card px-5 py-4 sm:px-6">
           <p class="text-sm font-semibold leading-relaxed text-text">
-            Esta política aplica a la versión de prueba y a la versión publicada. Hoy QR Libre está en construcción.
+            Esta política aplica a las dos ediciones de QR Libre, full y lite, en su versión 0.8.1.
           </p>
         </div>
         <p class="text-xs font-medium uppercase tracking-[0.2em] text-muted">QR Libre</p>
@@ -26,10 +31,10 @@ const whatsappLabel = "+57 318 693 3354";
           Privacidad de QR Libre
         </h1>
         <p class="max-w-[65ch] text-lg leading-relaxed text-muted">
-          Qué va a leer la app, qué va a guardar y qué no va a hacer. El texto de tus avisos queda en tu teléfono; si
-          emparejas otro dispositivo, solo el monto del pago y la app de origen salen por Bluetooth cifrados. La
-          validación por correo es opcional y solo lee los pagos que ya llegaron por correo; si no la activás, la app
-          no usa internet.
+          Qué lee la app, qué guarda y qué no hace. El texto de tus avisos queda en tu teléfono; si emparejas otro
+          dispositivo, solo el monto del pago y la app de origen salen por Bluetooth cifrados. La validación por correo
+          es opcional y solo lee los pagos que ya llegaron por correo. La lite no lee notificaciones: trabaja solo con
+          ese camino.
         </p>
         <p class="text-sm text-muted">
           Última actualización: <time datetime={qrlibre.updated}>{updatedLabel}</time>
@@ -42,32 +47,36 @@ const whatsappLabel = "+57 318 693 3354";
     <div class="mx-auto max-w-3xl px-6">
       <div class="space-y-14 sm:space-y-16">
         <div class="reveal space-y-4">
-          <h2 class="font-display text-2xl font-semibold tracking-[-0.01em] text-text sm:text-3xl">Qué va a leer</h2>
+          <h2 class="font-display text-2xl font-semibold tracking-[-0.01em] text-text sm:text-3xl">Qué lee</h2>
           <p class="max-w-[68ch] text-base leading-relaxed text-muted">
-            Solo los avisos que llegan al teléfono, y solo los de las apps que tú actives. Para eso vas a darle acceso a
-            las notificaciones cuando la instales.
+            La edición <strong>full</strong> lee solo los avisos que llegan al teléfono, y solo los de las apps que tú
+            actives. Para eso le das acceso a las notificaciones cuando la instalas.
           </p>
           <p class="max-w-[68ch] text-base leading-relaxed text-muted">
-            No va a leer los avisos de apps que no hayas activado, ni va a abrir tus conversaciones ni tus archivos.
+            La edición <strong>lite</strong> no lee notificaciones ni pide ese permiso. Solo consulta las observaciones
+            que ya llegaron a tu correo.
           </p>
           <p class="max-w-[68ch] text-base leading-relaxed text-muted">
-            Si activás la validación por correo, además lee las observaciones que ya llegaron por correo a tu dirección
-            de ingesta. Nunca lee tu cuenta bancaria ni consulta saldos o movimientos.
+            Si activas la validación por correo, la app lee las observaciones que ya llegaron a tu dirección de
+            ingesta. Nunca lee tu cuenta bancaria ni consulta saldos o movimientos. No lee los avisos de apps que no
+            hayas activado, ni abre tus conversaciones ni tus archivos.
           </p>
         </div>
 
         <div class="reveal space-y-4">
-          <h2 class="font-display text-2xl font-semibold tracking-[-0.01em] text-text sm:text-3xl">Qué va a guardar</h2>
+          <h2 class="font-display text-2xl font-semibold tracking-[-0.01em] text-text sm:text-3xl">Qué guarda</h2>
           <p class="max-w-[68ch] text-base leading-relaxed text-muted">
-            El historial de avisos que va a armar con esas notificaciones y la lista de apps que actives. Todo va a quedar en tu
-            teléfono.
+            El historial de avisos que arma con esas notificaciones o con los correos, y la lista de apps que activas.
+            Todo queda en tu teléfono.
           </p>
           <p class="max-w-[68ch] text-base leading-relaxed text-muted">
-            Si activás la validación por correo, también guarda en el teléfono las observaciones que lee del backend.
-            Esa copia se borra al desconectar la validación.
+            Si activas la validación por correo, también guarda en el teléfono las observaciones que lee del backend.
+            Esa copia se borra al desconectar la validación. El servidor guarda las observaciones que ya llegaron por
+            correo, el hash del token del dispositivo y el correo del comercio, para enviarte el código de vinculación.
           </p>
           <p class="max-w-[68ch] text-base leading-relaxed text-muted">
-            Si desinstalas la app, Android borra esos datos del teléfono.
+            Si desinstalas la app, Android borra esos datos del teléfono. El token del dispositivo se revoca con
+            “Desconectar”.
           </p>
         </div>
 
@@ -75,13 +84,20 @@ const whatsappLabel = "+57 318 693 3354";
           <h2 class="font-display text-2xl font-semibold tracking-[-0.01em] text-text sm:text-3xl">Qué sale del teléfono</h2>
           <p class="max-w-[68ch] text-base leading-relaxed text-muted">
             Si emparejas un segundo teléfono o una pantalla externa, la app envía por Bluetooth solo el monto del pago y
-            la app de origen. El frame va cifrado con AES-128-GCM y un contador que impide repetirlo.
+            la app de origen. El frame va cifrado con AES-128-GCM y un contador que impide repetirlo. Nunca sale el
+            título ni el cuerpo de la notificación.
           </p>
           <p class="max-w-[68ch] text-base leading-relaxed text-muted">
-            Nunca sale el título ni el cuerpo de la notificación. La app solo usa internet si activás la validación por
-            correo: se conecta por HTTPS a <code>api.asssie.co</code> para emparejar el teléfono y leer las
-            observaciones que ya llegaron por correo. Envía el código de emparejamiento una vez y después el token del
-            dispositivo; el token se guarda cifrado en el Keystore del teléfono y lo podés revocar desde la app.
+            La app usa internet para dos cosas. Con la validación por correo activa, se conecta por HTTPS a{" "}
+            <code>api.asssie.co</code> para vincular el teléfono, leer las observaciones que ya llegaron por correo y
+            consultar el estado de la sincronización. Al abrir, consulta también si hay una versión nueva: es una
+            petición sin datos personales ni identificadores. Envía el código de vinculación una vez y después el token
+            del dispositivo, que se guarda cifrado en el Keystore y puedes revocar desde la app.
+          </p>
+          <p class="max-w-[68ch] text-base leading-relaxed text-muted">
+            El código de 6 dígitos se envía a tu correo con Resend, que procesa la dirección del comercio y el código.
+            Si agregas la dirección de ingesta como destino de reenvío en Gmail, Google manda una confirmación a esa
+            dirección y el backend la reenvía a tu correo para que toques el enlace.
           </p>
         </div>
 
@@ -89,34 +105,39 @@ const whatsappLabel = "+57 318 693 3354";
           <h2 class="font-display text-2xl font-semibold tracking-[-0.01em] text-text sm:text-3xl">Validación por correo (opcional)</h2>
           <p class="max-w-[68ch] text-base leading-relaxed text-muted">
             El banco manda un correo por cada pago. Si lo reenvías a tu dirección de ingesta, el backend lo guarda como
-            una observación <code>unverified</code> y la app puede leerla con un token de dispositivo. Es opcional: si
-            no la activás, la app funciona sin internet.
+            una observación <code>unverified</code> y la app puede leerla con un token de dispositivo. La app te muestra
+            la dirección de ingesta en <strong>Validación</strong>, con un botón para copiarla. Es opcional: sin
+            activarla, la full funciona sin internet y la lite no tiene de dónde leer.
           </p>
           <p class="max-w-[68ch] text-base leading-relaxed text-muted">
             Un correo no es una confirmación bancaria: es una observación con procedencia. La app la muestra como
             “observado por correo”, nunca como pago confirmado. No se envía el contenido de tus notificaciones.
           </p>
           <p class="max-w-[68ch] text-base leading-relaxed text-muted">
-            Podés desconectar el teléfono y revocar el token desde <strong>Ajustes → Validación reforzada</strong>. Si
-            usás “Borrar solo de este teléfono”, la copia local se borra pero el token puede seguir activo en el
-            servidor; usá “Desconectar” con internet para revocarlo.
+            Puedes desconectar el teléfono y revocar el token desde <strong>Ajustes → Validación reforzada</strong>. Si
+            usas “Borrar solo de este teléfono”, la copia local se borra pero el token puede seguir activo en el
+            servidor; usa “Desconectar” con internet para revocarlo.
           </p>
         </div>
 
         <div class="reveal space-y-4">
-          <h2 class="font-display text-2xl font-semibold tracking-[-0.01em] text-text sm:text-3xl">Qué no va a hacer</h2>
+          <h2 class="font-display text-2xl font-semibold tracking-[-0.01em] text-text sm:text-3xl">Qué no hace</h2>
           <ul class="max-w-[68ch] space-y-4 text-base leading-relaxed text-muted">
             <li class="flex gap-3">
               <span class="mt-3 block h-px w-4 shrink-0 bg-muted/40" aria-hidden="true"></span>
-              <span>No va a pedir cuenta ni contraseña.</span>
+              <span>No pide cuenta ni contraseña.</span>
             </li>
             <li class="flex gap-3">
               <span class="mt-3 block h-px w-4 shrink-0 bg-muted/40" aria-hidden="true"></span>
-              <span>No va a mostrar anuncios ni vender datos.</span>
+              <span>No muestra anuncios ni vende datos.</span>
             </li>
             <li class="flex gap-3">
               <span class="mt-3 block h-px w-4 shrink-0 bg-muted/40" aria-hidden="true"></span>
-              <span>No va a enviar el contenido de los mensajes a un servidor ni a otro dispositivo sin cifrar.</span>
+              <span>No envía el contenido de los mensajes a un servidor ni a otro dispositivo sin cifrar.</span>
+            </li>
+            <li class="flex gap-3">
+              <span class="mt-3 block h-px w-4 shrink-0 bg-muted/40" aria-hidden="true"></span>
+              <span>No confirma pagos ni reemplaza el comprobante o el saldo de tu banco.</span>
             </li>
           </ul>
         </div>
@@ -124,7 +145,8 @@ const whatsappLabel = "+57 318 693 3354";
         <div class="reveal space-y-4">
           <h2 class="font-display text-2xl font-semibold tracking-[-0.01em] text-text sm:text-3xl">Cómo quitar el permiso de notificaciones</h2>
           <p class="max-w-[68ch] text-base leading-relaxed text-muted">
-            Cuando la app esté publicada, puedes cortarle el acceso desde los ajustes de Android:
+            Solo la edición full usa este permiso. La lite no lo pide, así que no hay nada que quitarle. En la full,
+            puedes cortar el acceso desde los ajustes de Android:
           </p>
           <ol class="max-w-[68ch] list-decimal space-y-3 pl-5 text-base leading-relaxed text-muted">
             <li>Abre Ajustes en tu teléfono.</li>
@@ -136,17 +158,16 @@ const whatsappLabel = "+57 318 693 3354";
             </li>
           </ol>
           <p class="max-w-[68ch] text-sm leading-relaxed text-muted">
-            Los nombres de estas opciones cambian según la versión de Android.
+            Los nombres de estas opciones cambian según la versión de Android. En Android 13 o posterior, si el acceso
+            aparece como “ajuste restringido”, habilita “Permitir ajustes restringidos” en la información de la app.
           </p>
         </div>
 
         <div class="reveal space-y-4">
           <h2 class="font-display text-2xl font-semibold tracking-[-0.01em] text-text sm:text-3xl">Cómo borrar los datos locales</h2>
           <p class="max-w-[68ch] text-base leading-relaxed text-muted">
-            Cuando la app esté publicada, va a tener una opción para borrar el historial desde la misma app.
-          </p>
-          <p class="max-w-[68ch] text-base leading-relaxed text-muted">
-            Si quieres borrar todo de una vez, desinstala QR Libre. Android borra sus datos del teléfono con ella.
+            La app tiene una opción para vaciar el historial desde la misma app. Si quieres borrar todo de una vez,
+            desinstala QR Libre y Android borra sus datos del teléfono.
           </p>
           <p class="max-w-[68ch] text-base leading-relaxed text-muted">
             Si activaste la validación por correo, “Desconectar” revoca el token y borra la copia local. “Borrar solo de
@@ -157,12 +178,14 @@ const whatsappLabel = "+57 318 693 3354";
         <div class="reveal space-y-4">
           <h2 class="font-display text-2xl font-semibold tracking-[-0.01em] text-text sm:text-3xl">Servicios externos</h2>
           <p class="max-w-[68ch] text-base leading-relaxed text-muted">
-            Las tipografías de este sitio se cargan desde Google Fonts: para servirlas, Google recibe la dirección IP del visitante y datos del navegador.
+            Las tipografías de este sitio se cargan desde Google Fonts: para servirlas, Google recibe la dirección IP
+            del visitante y datos del navegador.
           </p>
           <p class="max-w-[68ch] text-base leading-relaxed text-muted">
-            Si activás la validación por correo, la app se conecta a <code>api.asssie.co</code> por HTTPS. El servidor
-            guarda las observaciones que ya llegaron por correo y el hash del token; no recibe el contenido de tus
-            notificaciones.
+            La app se conecta a <code>api.asssie.co</code> por HTTPS para la validación por correo y para consultar si
+            hay una versión nueva. El servidor guarda las observaciones que ya llegaron por correo, el hash del token y
+            el correo del comercio; no recibe el contenido de tus notificaciones. El código de vinculación se envía con
+            Resend.
           </p>
         </div>
 

@@ -5,7 +5,7 @@ ASSSIE construye herramientas para el trabajo real: software propio que va a pub
 ## Páginas
 
 - https://www.asssie.co/ — Qué construye ASSSIE, las herramientas públicas y cómo trabajar con nosotros.
-- https://www.asssie.co/qr-libre — QR Libre: app de Android en construcción que va a avisar en voz alta cuando entre un pago por QR.
+- https://www.asssie.co/qr-libre — QR Libre: app de Android que avisa en voz alta cuando entra un pago por QR. Edición full (lee notificaciones) y lite (solo correo).
 - https://www.asssie.co/privacidad — Qué datos pide el sitio y cómo se tratan.
 - https://www.asssie.co/qr-libre/privacidad — Privacidad de la app QR Libre.
 

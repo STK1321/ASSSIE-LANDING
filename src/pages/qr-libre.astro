@@ -15,7 +15,7 @@ import {
 const canonical = `${site.url}/qr-libre`;
 const whatsappHref = `https://wa.me/${site.whatsapp.replace(/\D/g, "")}`;
 const intro =
-  "QR Libre es una app de Android para el comerciante que cobra por QR y no puede revisar el teléfono en medio de la atención. Hay una versión de prueba para instalar a mano. Esto es lo que hace hoy, lo que no hace y en qué va el proyecto.";
+  "QR Libre es una app de Android para el comerciante que cobra por QR y no puede revisar el teléfono en medio de la atención. Hay dos ediciones: la full escucha las notificaciones del teléfono y la lite trabaja solo con el correo del banco. Esto es lo que hacen hoy, lo que no hacen y en qué va el proyecto.";
 const jsonLd = [
   buildSoftwareApplicationSchema(),
   buildFaqSchema(qrlibre.faq),
@@ -24,7 +24,7 @@ const jsonLd = [
 ---
 <ProductLayout
   title={`${qrlibre.name} | ${qrlibre.tagline}`}
-  description="QR Libre es una app de Android en construcción que va a avisar en voz alta cuando entre un pago por QR. No confirma pagos, no se conecta a tu banco y no reemplaza el comprobante."
+  description="QR Libre es una app de Android que avisa en voz alta cuando entra un pago por QR. Dos ediciones: full (lee notificaciones) y lite (solo correo). No confirma pagos ni se conecta a tu banco."
   canonical={canonical}
   jsonLd={jsonLd}
 >
@@ -56,7 +56,7 @@ const jsonLd = [
           subtitle="Sin letra pequeña: lo que la app promete y lo que deja por fuera. Los límites importan tanto como las funciones."
         />
         <p class="mt-6 max-w-3xl text-base leading-relaxed text-muted">
-          QR Libre va a escuchar los avisos de pago que ya llegan al teléfono, de las apps que tú actives, y los va a decir en voz alta. No va a necesitar cuenta, no va a pedir permisos que no use y no se va a conectar a tu banco. Si el aviso no llega, la app no va a inventar nada: se va a quedar callada.
+          QR Libre lee los avisos de pago que ya llegan al teléfono, de las apps que tú actives, y los dice en voz alta. La lite hace lo mismo con los correos que reenvías. No necesita cuenta, no pide permisos que no use y no se conecta a tu banco. Si el aviso no llega, la app no inventa nada: se queda callada.
         </p>
       </div>
       <div class="reveal-stagger mt-12 grid gap-6 md:grid-cols-2">
@@ -93,7 +93,7 @@ const jsonLd = [
           subtitle="Tres pasos, de la instalación al aviso en voz alta. Sin configuración técnica ni equipos nuevos."
         />
         <p class="mt-6 max-w-3xl text-base leading-relaxed text-muted">
-          El recorrido tiene tres pasos y ninguno requiere configurar nada raro. Instalas la app, le das permiso para leer notificaciones y eliges de qué apps. Desde ahí, cada aviso de pago que llegue se convierte en una frase corta que se escucha desde el otro lado del mostrador.
+          El recorrido tiene cuatro pasos y ninguno requiere configurar nada raro. Instalas la edición que te sirve, das el permiso o vinculas el correo, y desde ahí cada pago se convierte en una frase corta que se escucha desde el otro lado del mostrador.
         </p>
       </div>
       <ol role="list" class="reveal-stagger mt-12 grid gap-10 md:grid-cols-3 md:gap-8">
@@ -117,7 +117,7 @@ const jsonLd = [
           subtitle="Qué existe hoy y cuándo se actualizó esta página."
         />
         <p class="mt-6 max-w-3xl text-base leading-relaxed text-muted">
-          QR Libre está en construcción y la fecha de abajo dice cuándo se actualizó esta página por última vez. Ya hay una versión de prueba, el código es público y reconoce los avisos de Nequi por Bre-B. Lo que falta son las reglas de los demás bancos: cada uno se escribe con sus avisos reales, no adivinando.
+          QR Libre está en pruebas (0.8.1) y la fecha de abajo dice cuándo se actualizó esta página por última vez. Ya hay versiones firmadas de las dos ediciones, el código es público y reconoce los avisos de Nequi y Bancolombia. La lite suma el camino por correo para los bancos que mandan un aviso por correo.
         </p>
       </div>
       <div class="reveal-stagger mt-12">
@@ -132,10 +132,18 @@ const jsonLd = [
               <dd class="mt-2 text-base font-semibold text-text">{qrlibre.updated}</dd>
             </div>
           </dl>
-          <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-            <Button href={qrlibre.download} target="_blank" rel="noopener">Descargar la versión de prueba</Button>
-            <p class="max-w-md text-sm leading-relaxed text-muted">{qrlibre.downloadNote}</p>
+          <div class="mt-8 grid gap-4 md:grid-cols-2">
+            {qrlibre.downloads.map((edition) => (
+              <div class="rounded-medium border border-divider p-5">
+                <p class="text-xs font-medium uppercase tracking-[0.2em] text-muted">{edition.edition}</p>
+                <h3 class="mt-2 font-display text-lg font-semibold text-text">{edition.title}</h3>
+                <p class="mt-2 text-sm leading-relaxed text-muted">{edition.detail}</p>
+                <Button href={edition.url} target="_blank" rel="noopener" class="mt-4">Descargar {edition.edition}</Button>
+                <p class="mt-3 text-xs leading-relaxed text-muted">{edition.note}</p>
+              </div>
+            ))}
           </div>
+          <p class="mt-4 max-w-2xl text-sm leading-relaxed text-muted">{qrlibre.downloadNote}</p>
           <div class="mt-8 border-t border-divider pt-8">
             <p class="text-xs font-medium uppercase tracking-[0.2em] text-muted">Código</p>
             {qrlibre.repo ? (

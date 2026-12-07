@@ -60,6 +60,7 @@ export const buildSoftwareApplicationSchema = () => ({
   name: qrlibre.name,
   applicationCategory: "FinanceApplication",
   operatingSystem: "Android",
+  softwareVersion: qrlibre.version,
   isAccessibleForFree: true,
   license: "https://opensource.org/licenses/MIT",
   url: `${site.url}/qr-libre`,
