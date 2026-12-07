@@ -4,7 +4,12 @@ import { qrlibre } from "@/content/qrlibre";
 import { site } from "@/content/site";
 
 const canonical = `${site.url}/qr-libre/privacidad`;
-const updatedLabel = "7 de diciembre de 2026";
+const updatedLabel = new Intl.DateTimeFormat("es-CO", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+  timeZone: "UTC",
+}).format(new Date(`${qrlibre.updated}T00:00:00Z`));
 const whatsappHref = `https://wa.me/${site.whatsapp.replace(/\D/g, "")}`;
 const whatsappLabel = "+57 318 693 3354";
 ---

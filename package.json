@@ -10,7 +10,8 @@
     "verify": "npm run build && npm run check:site",
     "preview": "astro preview",
     "astro": "astro",
-    "lint": "astro check"
+    "lint": "astro check",
+    "prebuild": "node scripts/fetch-latest-release.mjs"
   },
   "dependencies": {
     "astro": "^4.16.0",

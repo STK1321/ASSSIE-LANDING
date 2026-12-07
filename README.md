@@ -73,3 +73,13 @@ Para cambiar el número, edita `site.whatsapp` en `src/content/site.ts`.
 
 - Diseño: `docs/superpowers/specs/2026-11-19-asssie-landing-redesign-design.md`
 - Plan de implementación: `docs/superpowers/plans/2026-11-19-asssie-landing-redesign.md`
+
+## Actualización automática de QR Libre
+
+`scripts/fetch-latest-release.mjs` corre antes de `astro build`: lee las releases del repo `ASSSIE-SAS/qr-libre`, elige la última full y la última lite, y escribe la versión y las URLs de las APK en `src/content/latest-release.json`. Si la consulta falla, deja el JSON anterior.
+
+Para que la landing se reconstruya sola cuando sale una release:
+
+1. En Vercel, proyecto de la landing → **Settings → Git → Deploy Hooks**: creá uno sobre `main` y copiá la URL.
+2. En `ASSSIE-SAS/qr-libre` → **Settings → Secrets and variables → Actions**: creá el secreto `VERCEL_LANDING_DEPLOY_HOOK` con esa URL.
+3. El workflow **Rebuild landing** corre al publicar una release y llama al hook. Sin el secreto avisa y no hace nada; la landing se actualiza en el próximo build manual.

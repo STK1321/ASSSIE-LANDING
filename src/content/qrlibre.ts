@@ -1,3 +1,5 @@
+import latestRelease from "./latest-release.json";
+
 export type QrLibreStep = {
   title: string;
   detail: string;
@@ -31,26 +33,23 @@ export type QrLibreContent = {
   downloadNote: string;
 };
 
-// Two signed builds exist (full and lite, 0.8.1). The copy below describes
-// what the apps do today: the notification listener in the full edition, the
-// email-only path in lite, the voice, the closed-app watch and the in-app
-// update notice. Override the assets at build/deploy time without editing code.
-const RELEASES = "https://github.com/ASSSIE-SAS/qr-libre/releases/download";
-const VERSION = "0.8.1";
+// Two signed builds exist (full and lite). The copy below describes what the
+// apps do today: the notification listener in the full edition, the email-only
+// path in lite, the voice, the closed-app watch and the in-app update notice.
+// `latest-release.json` is refreshed by scripts/fetch-latest-release.mjs before
+// every build, so a release rebuilds the landing without editing code. The
+// PUBLIC_APK_* overrides still win when a deploy needs a pinned asset.
+const VERSION = latestRelease.version;
 
-const fullUrl =
-  import.meta.env.PUBLIC_APK_URL?.trim() ||
-  `${RELEASES}/v${VERSION}-android/QR-Libre-${VERSION}-signed.apk`;
-const liteUrl =
-  import.meta.env.PUBLIC_APK_LITE_URL?.trim() ||
-  `${RELEASES}/v${VERSION}-lite-android/QR-Libre-Lite-${VERSION}-signed.apk`;
+const fullUrl = import.meta.env.PUBLIC_APK_URL?.trim() || latestRelease.fullUrl;
+const liteUrl = import.meta.env.PUBLIC_APK_LITE_URL?.trim() || latestRelease.liteUrl;
 
 export const qrlibre: QrLibreContent = {
   name: "QR Libre",
   tagline: "Tu pago suena. Tu negocio sigue.",
   version: VERSION,
   status: `En pruebas · ${VERSION}`,
-  updated: "2026-12-07",
+  updated: latestRelease.publishedAt,
   what: [
     "Avisa en voz alta el monto de cada pago, sin que tengas que mirar el teléfono.",
     "La edición full lee solo los avisos de las apps que actives. La edición lite no lee notificaciones: trabaja únicamente con el correo del banco.",
@@ -137,7 +136,7 @@ export const qrlibre: QrLibreContent = {
   downloads: [
     {
       edition: "Full",
-      title: "QR Libre 0.8.1 (full)",
+      title: `QR Libre ${VERSION} (full)`,
       detail:
         "Escucha las notificaciones del teléfono y también puede anunciar los pagos que llegan por correo.",
       url: fullUrl,
@@ -146,7 +145,7 @@ export const qrlibre: QrLibreContent = {
     },
     {
       edition: "Lite",
-      title: "QR Libre Lite 0.8.1",
+      title: `QR Libre Lite ${VERSION}`,
       detail:
         "Solo correo. No lee notificaciones ni pide ese permiso, así que no muestra el aviso de acceso a datos sensibles.",
       url: liteUrl,
