@@ -140,6 +140,8 @@ else if (website.url !== ORIGIN || website.name !== "ASSSIE") failures.push("Web
 const product = pages.get("qr-libre/index.html") ?? "";
 mustContain("qr-libre canonical", product, `<link rel="canonical" href="${ORIGIN}/qr-libre">`);
 mustContain("qr-libre h1", product, "<h1");
+mustContain("qr-libre approved logo", product, 'src="/qr-libre/logo.png"');
+mustContain("qr-libre logo alternative text", product, 'alt="QR Libre"');
 mustContain("qr-libre status", product, "En pruebas");
 mustContain("qr-libre limits", product, "No confirma");
 mustContain("qr-libre nav prefix", product, 'href="/#herramientas"');
