@@ -9,6 +9,7 @@ const REQUIRED_ROUTES = [
   "privacidad/index.html",
   "qr-libre/privacidad/index.html",
   "qr-libre/instalar/index.html",
+  "qr-libre/correo/index.html",
 ];
 const FORBIDDEN = ["asssie.com", "Descripción corta", "Ver +1 mas", "soluciones integrales", "transformación digital"];
 // Strings the redesign removed. They must not survive on any page, not only the home.
@@ -144,6 +145,17 @@ mustContain("qr-libre h1", product, "<h1");
 mustContain("qr-libre approved logo", product, 'src="/qr-libre/logo.png"');
 mustContain("qr-libre logo alternative text", product, 'alt="QR Libre"');
 mustContain("qr-libre install link", product, 'href="/qr-libre/instalar"');
+mustContain("qr-libre email link", product, 'href="/qr-libre/correo"');
+const emailGuide = pages.get("qr-libre/correo/index.html") ?? "";
+mustContain("qr-libre email h1", emailGuide, "<h1");
+mustContain("qr-libre email forwarding step", emailGuide, "Reenvío y correo POP/IMAP");
+mustContain("qr-libre email filter step", emailGuide, "Filtros y direcciones bloqueadas");
+mustContain("qr-libre email ingest address", emailGuide, "dirección de ingesta");
+mustContain(
+  "qr-libre email sender",
+  emailGuide,
+  "alertasynotificaciones@ayn.notificacionesbancolombia.com",
+);
 const install = pages.get("qr-libre/instalar/index.html") ?? "";
 mustContain("qr-libre install h1", install, "<h1");
 mustContain("qr-libre install play protect", install, "Play Protect");
@@ -203,7 +215,7 @@ else {
 mustContain("llms", await readDist("llms.txt"), "/qr-libre");
 
 const sitemap = await readDist("sitemap.xml");
-const expectedLocs = [`${ORIGIN}/`, `${ORIGIN}/qr-libre`, `${ORIGIN}/privacidad`, `${ORIGIN}/qr-libre/privacidad`, `${ORIGIN}/qr-libre/instalar`];
+const expectedLocs = [`${ORIGIN}/`, `${ORIGIN}/qr-libre`, `${ORIGIN}/privacidad`, `${ORIGIN}/qr-libre/privacidad`, `${ORIGIN}/qr-libre/instalar`, `${ORIGIN}/qr-libre/correo`];
 const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
 if (locs.length !== expectedLocs.length) failures.push(`sitemap.xml: expected ${expectedLocs.length} urls, found ${locs.length}`);
 for (const loc of expectedLocs) mustContain("sitemap", sitemap, `<loc>${loc}</loc>`);
