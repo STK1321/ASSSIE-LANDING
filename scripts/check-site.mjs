@@ -148,8 +148,14 @@ const install = pages.get("qr-libre/instalar/index.html") ?? "";
 mustContain("qr-libre install h1", install, "<h1");
 mustContain("qr-libre install play protect", install, "Play Protect");
 mustContain("qr-libre install steps", install, "Desactivar");
-mustContain("qr-libre install first capture", install, "/qr-libre/instalar/paso-1.jpg");
-mustContain("qr-libre install last capture", install, "/qr-libre/instalar/paso-6.jpg");
+// Replaced screenshots need new URLs: browsers may retain old images for hours.
+const installCaptures = [...install.matchAll(/<img\b[^>]*\bsrc="(\/qr-libre\/instalar\/paso-([1-6])-[a-f0-9]{12}\.jpg)"/g)];
+if (installCaptures.length !== 6) failures.push("qr-libre install captures: expected six fingerprinted image URLs");
+for (let step = 1; step <= 6; step += 1) {
+  const capture = installCaptures.find((match) => Number(match[2]) === step);
+  if (!capture) failures.push(`qr-libre install capture ${step}: missing fingerprinted image`);
+  else await access(join(DIST, capture[1].slice(1))).catch(() => failures.push(`qr-libre install capture ${step}: missing image file`));
+}
 mustContain("qr-libre status", product, "En pruebas");
 mustContain("qr-libre limits", product, "No confirma");
 mustContain("qr-libre nav prefix", product, 'href="/#herramientas"');
