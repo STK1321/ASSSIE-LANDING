@@ -31,6 +31,14 @@ const jsonLd = [
   <section class="py-14 sm:py-16">
     <div class="mx-auto max-w-6xl px-6">
       <div class="reveal max-w-4xl space-y-7">
+        <img
+          src="/qr-libre/logo.png"
+          alt="QR Libre"
+          width="520"
+          height="616"
+          class="h-auto w-32 sm:w-40"
+          loading="eager"
+        />
         <div class="flex flex-wrap items-center gap-3">
           <p class="text-xs font-medium uppercase tracking-[0.2em] text-muted">{qrlibre.name}</p>
           <span class="inline-flex items-center gap-2 rounded-full bg-card px-3 py-1 text-xs font-medium text-muted">
@@ -117,7 +125,7 @@ const jsonLd = [
           subtitle="Qué existe hoy y cuándo se actualizó esta página."
         />
         <p class="mt-6 max-w-3xl text-base leading-relaxed text-muted">
-          QR Libre está en pruebas (0.8.1) y la fecha de abajo dice cuándo se actualizó esta página por última vez. Ya hay versiones firmadas de las dos ediciones, el código es público y reconoce los avisos de Nequi y Bancolombia. La lite suma el camino por correo para los bancos que mandan un aviso por correo.
+          QR Libre está en pruebas ({qrlibre.version}) y la fecha de abajo dice cuándo se actualizó esta página por última vez. Ya hay versiones firmadas de las dos ediciones, el código es público y reconoce los avisos de Nequi y Bancolombia. La lite suma el camino por correo para los bancos que mandan un aviso por correo.
         </p>
       </div>
       <div class="reveal-stagger mt-12">
@@ -144,6 +152,10 @@ const jsonLd = [
             ))}
           </div>
           <p class="mt-4 max-w-2xl text-sm leading-relaxed text-muted">{qrlibre.downloadNote}</p>
+          <p class="mt-2 max-w-2xl text-sm leading-relaxed text-muted">
+            ¿Play Protect bloquea la instalación? Seguí la
+            <a class="font-semibold text-lemon hover:underline" href="/qr-libre/instalar">guía paso a paso</a>.
+          </p>
           <div class="mt-8 border-t border-divider pt-8">
             <p class="text-xs font-medium uppercase tracking-[0.2em] text-muted">Código</p>
             {qrlibre.repo ? (

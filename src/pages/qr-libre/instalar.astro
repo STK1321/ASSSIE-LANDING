@@ -1,0 +1,162 @@
+---
+import ProductLayout from "@/layouts/ProductLayout.astro";
+import Button from "@/components/atoms/Button.astro";
+import { qrlibre } from "@/content/qrlibre";
+import { site } from "@/content/site";
+
+const canonical = `${site.url}/qr-libre/instalar`;
+const full = qrlibre.downloads.find((edition) => edition.edition === "Full");
+const steps = [
+  {
+    title: "Abrí Play Store",
+    detail: "Tocá tu foto, arriba a la derecha.",
+    image: "/qr-libre/instalar/paso-1.jpg",
+    alt: "Play Store con la foto de la cuenta marcada en rojo, arriba a la derecha."
+  },
+  {
+    title: "Entrá a Play Protect",
+    detail: "En el menú de la cuenta, tocá Play Protect.",
+    image: "/qr-libre/instalar/paso-2.jpg",
+    alt: "Menú de la cuenta de Play Store con la opción Play Protect marcada en rojo."
+  },
+  {
+    title: "Abrí la configuración",
+    detail: "En la pantalla de Play Protect, tocá el engranaje.",
+    image: "/qr-libre/instalar/paso-3.jpg",
+    alt: "Pantalla de Play Protect con el engranaje de configuración marcado en rojo."
+  },
+  {
+    title: "Apagá el análisis",
+    detail: "Desactivá “Analizar las apps con Play Protect”.",
+    image: "/qr-libre/instalar/paso-4.jpg",
+    alt: "Configuración de Play Protect con el interruptor de análisis marcado en rojo."
+  },
+  {
+    title: "Confirmá Desactivar",
+    detail: "Elegí Desactivar, no Pausar.",
+    image: "/qr-libre/instalar/paso-5.jpg",
+    alt: "Diálogo de Play Protect con el botón Desactivar marcado en rojo."
+  },
+  {
+    title: "Queda apagado",
+    detail: "Los dos interruptores quedan en gris, con la bolita a la izquierda.",
+    image: "/qr-libre/instalar/paso-6.jpg",
+    alt: "Configuración de Play Protect con los dos interruptores apagados."
+  }
+];
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    name: "Cómo instalar QR Libre si Play Protect bloquea la instalación",
+    description:
+      "Pasos para desactivar el análisis de Play Protect, instalar la APK de QR Libre y volver a activarlo.",
+    inLanguage: "es-CO",
+    step: steps.map((step, index) => ({
+      "@type": "HowToStep",
+      position: index + 1,
+      name: step.title,
+      text: step.detail,
+      image: `${site.url}${step.image}`
+    }))
+  }
+];
+---
+<ProductLayout
+  title="Instalar QR Libre | Guía de instalación"
+  description="Cómo instalar la APK firmada de QR Libre y qué hacer si Play Protect bloquea la instalación, paso a paso con capturas."
+  canonical={canonical}
+  jsonLd={jsonLd}
+>
+  <section class="py-14 sm:py-16">
+    <div class="mx-auto max-w-3xl px-6">
+      <div class="reveal space-y-6">
+        <p class="text-xs font-medium uppercase tracking-[0.2em] text-muted">QR Libre</p>
+        <h1 class="font-display text-[clamp(2.5rem,6vw,4rem)] font-semibold leading-[0.98] tracking-[-0.03em] text-text">
+          Instalar QR Libre
+        </h1>
+        <p class="max-w-[65ch] text-lg leading-relaxed text-muted">
+          La app se instala a mano, fuera de Play Store. Primero probá el camino corto: Android suele dejar
+          instalar con <strong>Más detalles → Instalar de todos modos</strong>. Si Play Protect lo impide, acá
+          está el paso a paso con capturas reales.
+        </p>
+        <div class="flex flex-wrap gap-3">
+          {full ? (
+            <Button href={full.url} target="_blank" rel="noopener">Descargar QR Libre {qrlibre.version}</Button>
+          ) : null}
+          <Button href="/qr-libre" variant="ghost">Volver a QR Libre</Button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-card py-14 sm:py-16">
+    <div class="mx-auto max-w-3xl px-6">
+      <div class="reveal space-y-6">
+        <h2 class="font-display text-2xl font-semibold tracking-[-0.01em] text-text sm:text-3xl">
+          Camino corto
+        </h2>
+        <ol class="max-w-[68ch] list-decimal space-y-3 pl-5 text-base leading-relaxed text-muted">
+          <li>Descargá la APK de tu edición y abrila desde Notificaciones o Archivos.</li>
+          <li>Si Android pide permiso, habilitá “Instalar apps desconocidas” para esa app.</li>
+          <li>Si aparece el aviso de Play Protect, elegí <strong>Más detalles</strong> y después <strong>Instalar de todos modos</strong>.</li>
+        </ol>
+        <div role="note" class="max-w-[68ch] rounded-medium bg-elevated px-5 py-4">
+          <p class="text-sm leading-relaxed text-muted">
+            Ese aviso aparece porque la app no viene de Play Store, no porque tenga algo malo. El APK está firmado
+            y el código es público. QR Libre no confirma pagos: solo avisa que entró un pago.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-14 sm:py-16">
+    <div class="mx-auto max-w-4xl px-6">
+      <div class="reveal max-w-[68ch] space-y-4">
+        <h2 class="font-display text-2xl font-semibold tracking-[-0.01em] text-text sm:text-3xl">
+          Si Play Protect bloquea la instalación
+        </h2>
+        <p class="text-base leading-relaxed text-muted">
+          Desactivar el análisis baja la protección del teléfono: hacelo solo para instalar y volvé a activarlo
+          después. Las capturas son de un Android con Play Store en tema oscuro; los nombres pueden cambiar un poco
+          según la versión.
+        </p>
+      </div>
+
+      <ol role="list" class="reveal-stagger mt-10 grid gap-8 sm:grid-cols-2">
+        {steps.map((step, index) => (
+          <li class="space-y-3">
+            <div class="overflow-hidden rounded-medium border border-divider bg-card">
+              <img
+                src={step.image}
+                alt={step.alt}
+                width="720"
+                height="1600"
+                loading={index === 0 ? "eager" : "lazy"}
+                class="h-auto w-full"
+              />
+            </div>
+            <p class="text-xs font-medium uppercase tracking-[0.2em] text-muted">Paso {index + 1}</p>
+            <h3 class="font-display text-lg font-semibold leading-snug text-text">{step.title}</h3>
+            <p class="text-sm leading-relaxed text-muted">{step.detail}</p>
+          </li>
+        ))}
+      </ol>
+
+      <div class="reveal mt-12 max-w-[68ch] space-y-4">
+        <h2 class="font-display text-2xl font-semibold tracking-[-0.01em] text-text sm:text-3xl">
+          Volver a activar Play Protect
+        </h2>
+        <p class="text-base leading-relaxed text-muted">
+          Recorré el mismo camino y activá “Analizar las apps con Play Protect”. Play Protect vuelve a revisar el
+          teléfono en busca de apps dañinas.
+        </p>
+        <p class="text-base leading-relaxed text-muted">
+          Si no querés desactivarlo, la opción de <strong>Instalar de todos modos</strong> suele alcanzar y no cambia
+          ninguna configuración del teléfono.
+        </p>
+      </div>
+    </div>
+  </section>
+</ProductLayout>
