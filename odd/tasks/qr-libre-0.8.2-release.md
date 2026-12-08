@@ -1,5 +1,5 @@
 # QR Libre 0.8.2 release
-Publish the approved identity in full/lite prereleases and integrate the landing. Branch: `style/qr-libre-approved-logo` in both repositories; delivery: single-pr per repository, forecast under 200 authored lines.
+Publish the approved identity in full/lite prereleases and integrate the landing. App branch: `style/qr-libre-approved-logo`; landing follow-up: `docs/qr-libre-0.8.2-published`; delivery: single-pr per repository, release changes under 200 authored lines (installation-guide work tracked separately).
 Checks: landing `npm run verify` and `npm run lint`; Android `./gradlew --no-daemon test assembleDebug`, signed release builds, certificate continuity, APK metadata and repository release audit.
 
 ## Specs
@@ -10,9 +10,9 @@ Checks: landing `npm run verify` and `npm run lint`; Android `./gradlew --no-dae
 
 ## Tasks
 
-- T1 [S1,S2] route: inline (one understood version/documentation change; no writer trigger); status: blocked (candidate review consent pending); Risk: item 5 (release metadata controls distributed APK identity); commit: `99cf49d`. Signed builds, upgrade-signing continuity and independent artifact verification passed; publication remains pending.
+- T1 [S1,S2] route: inline (one understood version/documentation change; no writer trigger); status: partial (native review unavailable); Risk: item 5 (release metadata controls distributed APK identity); commit: `99cf49d`. Signed builds, upgrade-signing continuity and independent artifact verification passed; native reviewer dispatch failed without a verdict. Ordinary repository delivery remains independently authorized.
 - T2 [S2,S3] route: inline (isolated product version references and existing approved assets); status: in_progress; Risk: none; commit: `963fe19`. Landing checks passed; integration and published-release metadata refresh remain pending.
-- T3 [S1,S3] route: inline coordination (GitHub state and external CI); status: pending; Risk: item 5 (publishing release artifacts); commit: N/A. Follow repository PR checks, publish one APK per release, verify audits and public downloads, and report any unavailable deployment or update-announcement proof.
+- T3 [S1,S3] route: inline coordination (GitHub state and external CI); status: in_progress; Risk: item 5 (publishing release artifacts); commit: N/A. Follow repository PR checks, publish one APK per release, verify audits and public downloads, and report any unavailable deployment or update-announcement proof.
 
 ## Log
 
@@ -25,3 +25,7 @@ Checks: landing `npm run verify` and `npm run lint`; Android `./gradlew --no-dae
 - L7: Landing verification and lint passed (0 errors/warnings; 3 existing hints). Current-release text now uses generated version metadata. Public release metadata refresh remains pending until both releases exist.
 - L8: User resumed the interrupted operation with "The previous response was interrupted. Continue from where you left off without repeating completed content." and "continua". Resumed the same verifier session; completed checks were not repeated. Added its signing-continuity regression probe and documented the release check.
 - L9: App commit `99cf49d` contains the release metadata, documentation and durable signing probe. The probe passed for both matching baseline/candidate pairs and rejected the debug-signed APK with exit 1 and `Signing certificate continuity failed`. Native assessment high (item 5 and process boundary); exact START returned candidate-scoped review consent for target `sha256:d3a56957274c2f6ac67abd5f707bd5b80b7ba25e81b6d2d3c04d6d0c78c3d1c9`, lineage `review-674b6196778ff838`. Await the native single-select answer before invoking either exact captured continuation. No issue, PR, tag or release has been created for 0.8.2.
+- L10: The user selected "Revisar este cambio". Exact captured START was invoked once; all three provider-bound reviewer launches returned `opencode_review_transport_relay_refused (reason: relay_unavailable)`. Bound STATUS still requested the same results; no result, approval, receipt, acknowledgement, or automatic review-mode change was invented.
+- L11: Issue #86 and app PR #87 were created. The user explicitly selected "Usar reglas del repositorio" to use the repository's issue/PR/check rules rather than introducing unrelated approval labels. PR #87 at `99cf49d6dde6446885b6082fef6ed10fb91e1af0` is mergeable, with Android and linked-issue checks successful and no GitHub-required review outstanding.
+- L12: Landing branding and version references were integrated in PR #7. Installation-guide follow-ups were delivered in PRs #8 and #9; the latter uses content-fingerprinted filenames and precise single-control highlights. All six deployed JPEGs were visually inspected and their public bytes matched the inspected files. Release publication resumes after that authorized correction; both signed APK hashes still match L6.
+- L13: App PR #87 merged at `9722251a302bd713809b671517462eede52cb60e`; its tree matches the checked source at `99cf49d`. Both `v0.8.2-android` and `v0.8.2-lite-android` were published as prereleases with one APK each. GitHub-reported asset digests match L6. Read-only post-publication audits and public downloads are being checked by one bounded worker. Landing generated metadata now resolves 0.8.2 for both editions.
