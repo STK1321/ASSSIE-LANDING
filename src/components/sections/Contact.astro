@@ -25,7 +25,7 @@ const fieldClass =
           Escríbenos qué te está costando hoy: una operación que vive en Excel, un proceso que depende de una persona, números que no cuadran. Leemos el mensaje, miramos si hay algo que construir y te respondemos con una idea concreta, no con un formulario de ventas.
         </p>
         <div class="rounded-card bg-card p-6 sm:p-8">
-          <form id="lead-form" class="space-y-5" novalidate>
+          <form id="lead-form" class="space-y-5" novalidate data-whatsapp-digits={whatsappDigits} data-base-message={baseMessage}>
             <div>
               <label class="text-sm font-medium text-text" for="name">Nombre</label>
               <input class={fieldClass} id="name" name="name" type="text" autocomplete="name" required />
@@ -104,27 +104,31 @@ const fieldClass =
     </div>
   </div>
 
-  <script define:vars={{ whatsappDigits, baseMessage }}>
-    const form = document.getElementById("lead-form");
-    const status = form?.querySelector("[data-submit-status]");
-    const submitButton = form?.querySelector("[data-submit]");
+  <script>
+    const form = document.getElementById("lead-form") as HTMLFormElement | null;
+    const status = form?.querySelector<HTMLElement>("[data-submit-status]") ?? null;
+    const submitButton = form?.querySelector<HTMLButtonElement>("[data-submit]") ?? null;
+    const whatsappDigits = form?.dataset.whatsappDigits ?? "";
+    const baseMessage = form?.dataset.baseMessage ?? "";
 
-    const statusClasses = {
+    type StatusState = "loading" | "success" | "error";
+
+    const statusClasses: Record<StatusState, string> = {
       loading: "text-muted",
       success: "text-green",
       error: "text-danger"
     };
 
-    const waHref = (text) => `https://wa.me/${whatsappDigits}?text=${encodeURIComponent(text)}`;
+    const waHref = (text: string) => `https://wa.me/${whatsappDigits}?text=${encodeURIComponent(text)}`;
 
-    const buildMessage = (values) => {
+    const buildMessage = (values: Record<string, FormDataEntryValue>) => {
       const name = String(values.name || "").trim();
       const goal = String(values.goal || "").trim();
       const company = String(values.company || "").trim();
       const companySize = String(values.companySize || "").trim();
       const whatsapp = String(values.whatsapp || "").trim();
 
-      let message;
+      let message: string;
       if (name && goal) {
         message = `Hola, soy ${name}. ${goal}`;
       } else if (name) {
@@ -148,7 +152,7 @@ const fieldClass =
       return message;
     };
 
-    const setStatus = (state, message, linkHref) => {
+    const setStatus = (state: StatusState, message: string, linkHref?: string) => {
       if (!status) return;
       status.textContent = message;
       status.dataset.state = state;
