@@ -8,6 +8,7 @@ const REQUIRED_ROUTES = [
   "qr-libre/index.html",
   "privacidad/index.html",
   "qr-libre/privacidad/index.html",
+  "qr-libre/instalar/index.html",
 ];
 const FORBIDDEN = ["asssie.com", "Descripción corta", "Ver +1 mas", "soluciones integrales", "transformación digital"];
 // Strings the redesign removed. They must not survive on any page, not only the home.
@@ -142,6 +143,13 @@ mustContain("qr-libre canonical", product, `<link rel="canonical" href="${ORIGIN
 mustContain("qr-libre h1", product, "<h1");
 mustContain("qr-libre approved logo", product, 'src="/qr-libre/logo.png"');
 mustContain("qr-libre logo alternative text", product, 'alt="QR Libre"');
+mustContain("qr-libre install link", product, 'href="/qr-libre/instalar"');
+const install = pages.get("qr-libre/instalar/index.html") ?? "";
+mustContain("qr-libre install h1", install, "<h1");
+mustContain("qr-libre install play protect", install, "Play Protect");
+mustContain("qr-libre install steps", install, "Desactivar");
+mustContain("qr-libre install first capture", install, "/qr-libre/instalar/paso-1.jpg");
+mustContain("qr-libre install last capture", install, "/qr-libre/instalar/paso-6.jpg");
 mustContain("qr-libre status", product, "En pruebas");
 mustContain("qr-libre limits", product, "No confirma");
 mustContain("qr-libre nav prefix", product, 'href="/#herramientas"');
@@ -189,7 +197,7 @@ else {
 mustContain("llms", await readDist("llms.txt"), "/qr-libre");
 
 const sitemap = await readDist("sitemap.xml");
-const expectedLocs = [`${ORIGIN}/`, `${ORIGIN}/qr-libre`, `${ORIGIN}/privacidad`, `${ORIGIN}/qr-libre/privacidad`];
+const expectedLocs = [`${ORIGIN}/`, `${ORIGIN}/qr-libre`, `${ORIGIN}/privacidad`, `${ORIGIN}/qr-libre/privacidad`, `${ORIGIN}/qr-libre/instalar`];
 const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
 if (locs.length !== expectedLocs.length) failures.push(`sitemap.xml: expected ${expectedLocs.length} urls, found ${locs.length}`);
 for (const loc of expectedLocs) mustContain("sitemap", sitemap, `<loc>${loc}</loc>`);
