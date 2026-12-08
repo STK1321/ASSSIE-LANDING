@@ -1,0 +1,201 @@
+---
+import ProductLayout from "@/layouts/ProductLayout.astro";
+import Button from "@/components/atoms/Button.astro";
+import { qrlibre } from "@/content/qrlibre";
+import { site } from "@/content/site";
+
+const canonical = `${site.url}/qr-libre/correo`;
+const sender = "alertasynotificaciones@ayn.notificacionesbancolombia.com";
+const steps = [
+  {
+    title: "Vinculá el teléfono en la app",
+    body: [
+      "Abrí QR Libre y entrá a Ajustes → Validación reforzada.",
+      "Escribí el correo del comercio, el mismo donde llegan los avisos del banco, y tocá Enviar código.",
+      "Pegá el código de 6 dígitos que llega a ese correo y tocá Validar."
+    ]
+  },
+  {
+    title: "Copiá tu dirección de ingesta",
+    body: [
+      "En la misma pantalla aparece Tu dirección de ingesta.",
+      "Tocá Copiar dirección. Es la dirección a la que vas a reenviar los correos del banco. No es tu contraseña ni tu token."
+    ]
+  },
+  {
+    title: "Agregá esa dirección en Gmail",
+    body: [
+      "En la computadora, abrí Gmail y tocá el engranaje de arriba a la derecha.",
+      "Entrá a Ver todos los ajustes → Reenvío y correo POP/IMAP.",
+      "Tocá Agregar una dirección de reenvío, pegá la dirección de ingesta y seguí con Siguiente."
+    ]
+  },
+  {
+    title: "Confirmá el reenvío",
+    body: [
+      "Gmail manda un correo de confirmación a la dirección de ingesta.",
+      "Ese correo llega a tu correo del comercio, con un enlace para confirmar.",
+      "Abrí el enlace una vez. Después podés borrar ese correo."
+    ]
+  },
+  {
+    title: "Creá el filtro del banco",
+    body: [
+      "Volvé a Configuración → Filtros y direcciones bloqueadas → Crear un filtro nuevo.",
+      "En el campo De, pegá el remitente del banco. Podés copiarlo del recuadro de abajo.",
+      "Tocá Crear filtro, marcá Reenviar a y elegí tu dirección de ingesta. Guardá con Crear filtro."
+    ]
+  },
+  {
+    title: "Probá que llegue",
+    body: [
+      "Cuando entre un pago, el correo se reenvía solo y la app lo dice en voz alta.",
+      "Si querés probar ya, reenviá a mano un aviso reciente del banco a tu dirección de ingesta.",
+      "En la app, activá Anunciar pagos por correo para escucharlo con la pantalla apagada."
+    ]
+  }
+];
+---
+<ProductLayout
+  title="Conectar el correo | Guía de QR Libre"
+  description="Paso a paso para vincular el correo del comercio, reenviar los avisos del banco a la dirección de ingesta y crear el filtro en Gmail."
+  canonical={canonical}
+>
+  <section class="py-14 sm:py-16">
+    <div class="mx-auto max-w-3xl px-6">
+      <div class="reveal space-y-6">
+        <p class="text-xs font-medium uppercase tracking-[0.2em] text-muted">QR Libre</p>
+        <h1 class="font-display text-[clamp(2.5rem,6vw,4rem)] font-semibold leading-[0.98] tracking-[-0.03em] text-text">
+          Conectar el correo
+        </h1>
+        <p class="max-w-[65ch] text-lg leading-relaxed text-muted">
+          Es el camino para la edición lite o para cuando el banco avisa solo por correo. Son unos
+          <strong>10 minutos</strong> y se hace una sola vez.
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <Button href="#pasos">Empezar</Button>
+          <Button href="/qr-libre" variant="ghost">Volver a QR Libre</Button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-card py-12">
+    <div class="mx-auto max-w-3xl px-6">
+      <div class="reveal">
+        <h2 class="font-display text-xl font-semibold text-text">Antes de empezar</h2>
+        <ul class="mt-4 space-y-2 text-sm leading-relaxed text-muted">
+          <li>La cuenta de correo donde el banco manda los avisos.</li>
+          <li>La contraseña de esa cuenta, solo para entrar a Gmail.</li>
+          <li>La app QR Libre instalada y abierta.</li>
+        </ul>
+        <p class="mt-4 text-sm leading-relaxed text-muted">
+          QR Libre nunca te pide la contraseña del correo ni la del banco. El reenvío se configura
+          dentro de Gmail, no en la app.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="pasos" class="py-14 sm:py-16">
+    <div class="mx-auto max-w-3xl px-6">
+      <ol role="list" class="space-y-10">
+        {steps.map((step, index) => (
+          <li class="reveal grid gap-3 sm:grid-cols-[3rem_1fr]">
+            <span class="flex h-10 w-10 items-center justify-center rounded-full bg-lemon font-display text-lg font-semibold text-onLemon">
+              {index + 1}
+            </span>
+            <div class="space-y-2">
+              <h2 class="font-display text-lg font-semibold text-text">{step.title}</h2>
+              {step.body.map((line) => (
+                <p class="text-sm leading-relaxed text-muted">{line}</p>
+              ))}
+            </div>
+          </li>
+        ))}
+      </ol>
+
+      <div class="reveal mt-12 space-y-4 rounded-medium border border-divider p-6">
+        <h2 class="font-display text-lg font-semibold text-text">Remitente de Bancolombia</h2>
+        <p class="text-sm leading-relaxed text-muted">
+          Si el banco es Bancolombia y en la alerta aparece <em>Alertas y Notificaciones</em>, el filtro va con
+          este remitente:
+        </p>
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
+          <code class="block flex-1 break-all rounded-medium bg-elevated px-3 py-2 text-xs text-text">{sender}</code>
+          <button
+            type="button"
+            class="copy-address inline-flex min-h-[44px] items-center justify-center rounded-full border border-divider px-4 text-sm font-semibold text-text transition-colors hover:bg-elevated"
+            data-address={sender}
+          >
+            Copiar remitente
+          </button>
+        </div>
+        <p class="text-xs leading-relaxed text-muted">
+          ¿Otro banco? Usá la dirección desde la que te llega el aviso. Copiala tal cual, sin cambiar nada.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-card py-14 sm:py-16">
+    <div class="mx-auto max-w-3xl px-6">
+      <div class="reveal space-y-5">
+        <h2 class="font-display text-2xl font-semibold text-text sm:text-3xl">Si algo no funciona</h2>
+        <dl class="space-y-5 text-sm leading-relaxed text-muted">
+          <div>
+            <dt class="font-semibold text-text">No llega el correo de confirmación</dt>
+            <dd>Revisá Spam y Promociones. El enlace tarda un minuto; si no aparece, repetí el paso 3.</dd>
+          </div>
+          <div>
+            <dt class="font-semibold text-text">Gmail no deja elegir “Reenviar a”</dt>
+            <dd>La dirección todavía no está confirmada. Terminá primero el paso 4.</dd>
+          </div>
+          <div>
+            <dt class="font-semibold text-text">La app no dice nada</dt>
+            <dd>Verificá que esté encendido Anunciar pagos por correo y que el teléfono tenga internet.</dd>
+          </div>
+          <div>
+            <dt class="font-semibold text-text">Llegó un pago pero no suena</dt>
+            <dd>Puede ser un envío o un retiro: la app solo anuncia pagos recibidos. Un correo nunca es una confirmación del banco.</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-14 sm:py-16">
+    <div class="mx-auto max-w-3xl px-6">
+      <div class="reveal space-y-4 rounded-medium bg-card px-5 py-5">
+        <h2 class="font-display text-lg font-semibold text-text">Qué guarda y qué no</h2>
+        <p class="text-sm leading-relaxed text-muted">
+          El servidor guarda las observaciones que ya llegaron por correo, el hash del token y el correo del
+          comercio. No recibe el texto de tus notificaciones. Podés desconectar el teléfono desde Ajustes.
+          El detalle está en la <a class="font-semibold text-lemon hover:underline" href="/qr-libre/privacidad">política de privacidad</a>.
+        </p>
+        <p class="text-sm leading-relaxed text-muted">
+          Versión {qrlibre.version}. Si necesitás ayuda con la instalación, mirá la
+          <a class="font-semibold text-lemon hover:underline" href="/qr-libre/instalar">guía de instalación</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</ProductLayout>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>(".copy-address").forEach((button) => {
+    button.addEventListener("click", async () => {
+      const address = button.dataset.address ?? "";
+      const original = button.textContent ?? "";
+      try {
+        await navigator.clipboard.writeText(address);
+        button.textContent = "Copiado";
+      } catch {
+        button.textContent = "Copiá el texto de arriba";
+      }
+      window.setTimeout(() => {
+        button.textContent = original;
+      }, 2000);
+    });
+  });
+</script>
