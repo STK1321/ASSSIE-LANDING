@@ -6,6 +6,7 @@ import { site } from "@/content/site";
 
 const canonical = `${site.url}/qr-libre/instalar`;
 const full = qrlibre.downloads.find((edition) => edition.edition === "Full");
+const lite = qrlibre.downloads.find((edition) => edition.edition === "Lite");
 const steps = [
   {
     title: "Abrí Play Store",
@@ -82,10 +83,20 @@ const jsonLd = [
         </p>
         <div class="flex flex-wrap gap-3">
           {full ? (
-            <Button href={full.url} target="_blank" rel="noopener">Descargar QR Libre {qrlibre.version}</Button>
+            <Button href={full.url} target="_blank" rel="noopener">Descargar full {qrlibre.version}</Button>
+          ) : null}
+          {lite ? (
+            <Button href={lite.url} target="_blank" rel="noopener" variant="ghost">
+              Descargar Lite {qrlibre.version}
+            </Button>
           ) : null}
           <Button href="/qr-libre" variant="ghost">Volver a QR Libre</Button>
         </div>
+        <p class="max-w-[65ch] text-sm leading-relaxed text-muted">
+          <strong class="text-text">Recomendamos la Lite:</strong> avisa los pagos que llegan por correo y no lee tus
+          notificaciones. Se instala al lado de la full, así que podés tener las dos; el paso a paso de abajo es igual
+          para cualquiera de las dos.
+        </p>
       </div>
     </div>
   </section>
