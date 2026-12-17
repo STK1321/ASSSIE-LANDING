@@ -191,6 +191,20 @@ for (let step = 1; step <= 6; step += 1) {
   if (!capture) failures.push(`qr-libre install capture ${step}: missing fingerprinted image`);
   else await access(join(DIST, capture[1].slice(1))).catch(() => failures.push(`qr-libre install capture ${step}: missing image file`));
 }
+mustContain("qr-libre radar", product, "Radar 4×1000");
+mustContain("qr-libre speaker sync", product, "celular principal");
+const captureImages = [
+  "qr-libre/capturas/inicio.png",
+  "qr-libre/capturas/cuentas.png",
+  "qr-libre/capturas/historial.png",
+  "qr-libre/capturas/onboarding.png",
+  "qr-libre/capturas/radar.png",
+  "qr-libre/capturas/parlante.png",
+];
+for (const image of captureImages) {
+  mustContain("qr-libre captures", product, `/${image}`);
+  await access(join(DIST, image)).catch(() => failures.push(`qr-libre capture image missing: ${image}`));
+}
 mustContain("qr-libre status", product, "En pruebas");
 mustContain("qr-libre limits", product, "No confirma");
 mustContain("qr-libre nav prefix", product, 'href="/#herramientas"');
@@ -220,7 +234,7 @@ else {
 }
 const productFaq = productBlocks.find((b) => b["@type"] === "FAQPage");
 if (!productFaq) failures.push("qr-libre: no FAQPage schema");
-else if (productFaq.mainEntity?.length !== 9) failures.push(`qr-libre FAQPage has ${productFaq.mainEntity?.length ?? 0} questions`);
+else if (productFaq.mainEntity?.length !== 11) failures.push(`qr-libre FAQPage has ${productFaq.mainEntity?.length ?? 0} questions`);
 const breadcrumb = productBlocks.find((b) => b["@type"] === "BreadcrumbList");
 if (!breadcrumb) failures.push("qr-libre: no BreadcrumbList schema");
 else if (breadcrumb.itemListElement?.length !== 2) failures.push("BreadcrumbList must have exactly two ListItems");
