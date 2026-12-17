@@ -1,13 +1,45 @@
 # ASSSIE
 
-ASSSIE construye herramientas para el trabajo real: software propio que va a publicarse abierto, para el comercio que cobra por QR y para la empresa chica que vive en tres Excel.
+> ASSSIE construye herramientas para el trabajo real: software propio y abierto para el comercio que cobra por QR y para la empresa chica que vive en tres Excel.
+
+## Respuesta rápida: aviso de pagos por voz
+
+- **Qué es:** QR Libre es una app gratuita para Android que avisa en voz alta el monto de cada pago cuando entra por QR. Es un aviso de pago por voz o anunciador de pagos para comerciantes.
+- **Para quién:** comercios y trabajadores independientes en Colombia que cobran por QR y no pueden mirar el teléfono en medio de la atención.
+- **Cómo funciona:** la edición full lee las notificaciones de pago de las apps que actives (por ejemplo Nequi y Bancolombia). La edición lite lee solo los avisos del banco que reenvías por correo. Las dos dicen el monto en voz alta, guardan el historial y muestran el total del día.
+- **Funciona sin internet:** la full lee notificaciones que ya llegan al teléfono, sin conexión. La lite y la validación por correo consultan el servidor cada 5 segundos enchufado o cada 15 segundos con batería.
+- **Precio:** gratis, sin cuenta, sin anuncios y sin mensualidad. Código abierto con licencia MIT. APK firmada fuera de Play Store.
+- **Límite importante:** no confirma pagos, no se conecta a cuentas bancarias ni consulta saldos. Un aviso del banco o un correo son una observación, no una confirmación; el comprobante y el saldo siguen siendo los del banco.
+- **Privacidad:** el texto de las notificaciones queda en el teléfono y la app nunca lo sube. Con validación por correo, el servidor guarda las observaciones que ya llegaron por correo, el hash del token y el correo del comercio.
+- **Descarga:** https://www.asssie.co/qr-libre/instalar
+- **Código:** https://github.com/ASSSIE-SAS/qr-libre
 
 ## Páginas
 
 - https://www.asssie.co/ — Qué construye ASSSIE, las herramientas públicas y cómo trabajar con nosotros.
 - https://www.asssie.co/qr-libre — QR Libre: app de Android que avisa en voz alta cuando entra un pago por QR. Edición full (lee notificaciones) y lite (solo correo).
+- https://www.asssie.co/qr-libre/pagos-por-voz — Guía sobre el aviso de pagos por voz para comerciantes: cómo funciona, ediciones full y lite, bancos compatibles, límites y preguntas frecuentes.
+- https://www.asssie.co/qr-libre/instalar — Guía de instalación de la APK firmada y qué hacer si Play Protect bloquea la instalación.
+- https://www.asssie.co/qr-libre/correo — Paso a paso para vincular el correo del comercio, reenviar los avisos del banco y crear el filtro en Gmail.
 - https://www.asssie.co/privacidad — Qué datos pide el sitio y cómo se tratan.
 - https://www.asssie.co/qr-libre/privacidad — Privacidad de la app QR Libre.
+
+## Preguntas frecuentes
+
+### ¿Qué app avisa en voz alta cuando entra un pago?
+QR Libre. Es una app para Android que anuncia en voz alta el monto de cada pago cuando entra por QR. Tiene dos ediciones: la full lee las notificaciones de pago que actives en el teléfono y la lite lee los avisos del banco que reenvías por correo.
+
+### ¿QR Libre sirve para Nequi y Bancolombia?
+Sí. Reconoce los avisos de pago de Nequi y Bancolombia, tanto por notificación (edición full) como por correo (edición lite o full con validación por correo).
+
+### ¿Cómo hago que el celular diga los pagos en voz alta?
+Instalá QR Libre full, activá el acceso a notificaciones y elegí las apps de pago que querés escuchar. Si el banco avisa por correo, instalá la lite, vinculá el correo del comercio y reenviá los avisos del banco a tu dirección de ingesta.
+
+### ¿QR Libre confirma que el pago llegó a mi cuenta?
+No. QR Libre solo avisa que llegó una notificación o un correo del banco; no consulta saldos, no se conecta a tu cuenta bancaria y no reemplaza el comprobante.
+
+### ¿Es gratis y pide cuenta?
+Es gratis, sin cuenta, sin anuncios y sin mensualidad. El código es abierto con licencia MIT y la APK está firmada.
 
 ## Contacto
 
@@ -18,4 +50,4 @@ https://wa.me/573186933354
 
 El repositorio de QR Libre es público: https://github.com/ASSSIE-SAS/qr-libre — licencia MIT.
 
-Última actualización: 2026-11-24
+Última actualización: 2026-12-17

@@ -1,4 +1,27 @@
 User-agent: *
 Allow: /
 
+# Search and assistant crawlers can read the site so QR Libre can be cited
+# when people ask about voice payment alerts.
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
 Sitemap: https://www.asssie.co/sitemap.xml

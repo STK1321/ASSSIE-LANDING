@@ -10,6 +10,7 @@ const REQUIRED_ROUTES = [
   "qr-libre/privacidad/index.html",
   "qr-libre/instalar/index.html",
   "qr-libre/correo/index.html",
+  "qr-libre/pagos-por-voz/index.html",
 ];
 const FORBIDDEN = ["asssie.com", "Descripción corta", "Ver +1 mas", "soluciones integrales", "transformación digital"];
 // Strings the redesign removed. They must not survive on any page, not only the home.
@@ -84,10 +85,13 @@ for (const file of textFiles) {
   mustNotContainCI(`${name} email`, content, "email");
 }
 
-// FAQPage is valid only on the QR Libre page; it was removed from the home.
+// FAQPage is valid only on the QR Libre pages that render FAQs; it was removed from the home.
 for (const [name, content] of pages) {
-  if (name === "qr-libre/index.html") mustContain("qr-libre FAQPage", content, "FAQPage");
-  else mustNotContain(`${name} FAQPage`, content, "FAQPage");
+  if (name === "qr-libre/index.html" || name === "qr-libre/pagos-por-voz/index.html") {
+    mustContain(`${name} FAQPage`, content, "FAQPage");
+  } else {
+    mustNotContain(`${name} FAQPage`, content, "FAQPage");
+  }
 }
 
 // The home canonical must be exact: a prefix would also match /qr-libre.
@@ -146,6 +150,25 @@ mustContain("qr-libre approved logo", product, 'src="/qr-libre/logo.png"');
 mustContain("qr-libre logo alternative text", product, 'alt="QR Libre"');
 mustContain("qr-libre install link", product, 'href="/qr-libre/instalar"');
 mustContain("qr-libre email link", product, 'href="/qr-libre/correo"');
+const voicePage = pages.get("qr-libre/pagos-por-voz/index.html") ?? "";
+mustContain("voice canonical", voicePage, `<link rel="canonical" href="${ORIGIN}/qr-libre/pagos-por-voz">`);
+mustContain("voice h1", voicePage, "<h1");
+mustContain("voice direct answer", voicePage, "QR Libre es una app gratuita para Android que anuncia en voz alta cada pago recibido");
+mustContain("voice install link", voicePage, 'href="/qr-libre/instalar"');
+mustContain("voice email link", voicePage, 'href="/qr-libre/correo"');
+mustContain("voice Nequi", voicePage, "Nequi");
+mustContain("voice Bancolombia", voicePage, "Bancolombia");
+const voiceBlocks = [...voicePage.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
+const voiceFaq = voiceBlocks.find((b) => b["@type"] === "FAQPage");
+if (!voiceFaq) failures.push("voice: no FAQPage schema");
+else if (voiceFaq.mainEntity?.length !== 9) failures.push(`voice FAQPage has ${voiceFaq.mainEntity?.length ?? 0} questions`);
+const voiceHowTo = voiceBlocks.find((b) => b["@type"] === "HowTo");
+if (!voiceHowTo) failures.push("voice: no HowTo schema");
+else if (voiceHowTo.step?.length !== 4) failures.push(`voice HowTo has ${voiceHowTo.step?.length ?? 0} steps`);
+const voiceBreadcrumb = voiceBlocks.find((b) => b["@type"] === "BreadcrumbList");
+if (!voiceBreadcrumb) failures.push("voice: no BreadcrumbList schema");
+else if (voiceBreadcrumb.itemListElement?.length !== 3) failures.push("voice BreadcrumbList must have three ListItems");
+
 const emailGuide = pages.get("qr-libre/correo/index.html") ?? "";
 mustContain("qr-libre email h1", emailGuide, "<h1");
 mustContain("qr-libre email forwarding step", emailGuide, "Reenvío y correo POP/IMAP");
@@ -212,10 +235,13 @@ else {
   if (ogJpg[0] !== 0xff || ogJpg[1] !== 0xd8) failures.push("dist/og-image.jpg: not a JPEG (missing FF D8 signature)");
   if (ogJpg.length >= 600 * 1024) failures.push(`dist/og-image.jpg: ${ogJpg.length} bytes, must be under 600 KB`);
 }
-mustContain("llms", await readDist("llms.txt"), "/qr-libre");
+const llms = await readDist("llms.txt");
+mustContain("llms", llms, "/qr-libre");
+mustContain("llms voice guide", llms, "/qr-libre/pagos-por-voz");
+mustContain("llms voice answer", llms, "aviso de pagos por voz");
 
 const sitemap = await readDist("sitemap.xml");
-const expectedLocs = [`${ORIGIN}/`, `${ORIGIN}/qr-libre`, `${ORIGIN}/privacidad`, `${ORIGIN}/qr-libre/privacidad`, `${ORIGIN}/qr-libre/instalar`, `${ORIGIN}/qr-libre/correo`];
+const expectedLocs = [`${ORIGIN}/`, `${ORIGIN}/qr-libre`, `${ORIGIN}/qr-libre/pagos-por-voz`, `${ORIGIN}/privacidad`, `${ORIGIN}/qr-libre/privacidad`, `${ORIGIN}/qr-libre/instalar`, `${ORIGIN}/qr-libre/correo`];
 const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
 if (locs.length !== expectedLocs.length) failures.push(`sitemap.xml: expected ${expectedLocs.length} urls, found ${locs.length}`);
 for (const loc of expectedLocs) mustContain("sitemap", sitemap, `<loc>${loc}</loc>`);
