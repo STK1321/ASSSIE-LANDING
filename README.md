@@ -12,6 +12,9 @@ Sitio estático en Astro 4 + Tailwind 3. Sin backend, sin CMS y sin dependencias
 | `/qr-libre` | La página de QR Libre: qué va a hacer la app, sus límites, el estado del proyecto y las preguntas frecuentes. |
 | `/privacidad` | Qué datos pide el formulario del sitio y cómo llegan a WhatsApp. |
 | `/qr-libre/privacidad` | Qué va a leer y guardar la app QR Libre, y cómo quitarle permisos. |
+| `/qr-libre/pagos-por-voz` | Guía sobre el aviso de pagos por voz para comerciantes: cómo funciona, full vs lite, límites y preguntas frecuentes. |
+| `/qr-libre/instalar` | Guía de instalación de la APK firmada y qué hacer si Play Protect bloquea la instalación. |
+| `/qr-libre/correo` | Paso a paso para vincular el correo del comercio y reenviar los avisos del banco. |
 
 ## Desarrollo
 
