@@ -116,6 +116,43 @@ const jsonLd = [
     </div>
   </section>
 
+  <section id="capturas" class="bg-card py-14 sm:py-16">
+    <div class="mx-auto max-w-6xl px-6">
+      <div class="reveal">
+        <SectionHeading
+          eyebrow="Capturas"
+          title="La app por dentro"
+          subtitle="Pantallas reales de la versión actual: Inicio, Cuentas con Radar 4×1000, Historial, onboarding y el parlante sincronizado."
+        />
+      </div>
+      <div class="reveal-stagger mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {[
+          { src: "/qr-libre/capturas/inicio.png", alt: "Inicio de QR Libre con el total del día", title: "Inicio", detail: "El total del día y si el teléfono está anunciando, en una sola tarjeta." },
+          { src: "/qr-libre/capturas/cuentas.png", alt: "Cuentas y Radar 4×1000 de QR Libre", title: "Cuentas y Radar 4×1000", detail: "Cuentas detectadas, lo recibido y las salidas del mes con su 4×1000 estimado." },
+          { src: "/qr-libre/capturas/historial.png", alt: "Historial de pagos recibidos de QR Libre", title: "Historial", detail: "Solo pagos recibidos, con búsqueda, filtros por app y detalle de cada aviso." },
+          { src: "/qr-libre/capturas/onboarding.png", alt: "Onboarding de QR Libre", title: "Onboarding", detail: "El primer uso en cuatro pasos cortos, sin cuenta y sin internet." },
+          { src: "/qr-libre/capturas/radar.png", alt: "Paso de Radar 4×1000 del onboarding", title: "Radar 4×1000", detail: "El onboarding explica cuentas, recibido, salidas y 4×1000 antes de pedir permisos." },
+          { src: "/qr-libre/capturas/parlante.png", alt: "Inicio del teléfono parlante sincronizado", title: "Parlante sincronizado", detail: "El segundo teléfono recibe los totales y los pagos del principal al conectar." }
+        ].map((capture, index) => (
+          <figure class="flex h-full flex-col rounded-card bg-elevated p-4 sm:p-5" style={`--stagger: ${index};`}>
+            <img
+              src={capture.src}
+              alt={capture.alt}
+              width="500"
+              height="1113"
+              loading="lazy"
+              class="mx-auto h-auto w-full max-w-[280px] rounded-medium border border-divider"
+            />
+            <figcaption class="mt-4">
+              <h3 class="font-display text-base font-semibold text-text">{capture.title}</h3>
+              <p class="mt-1 text-sm leading-relaxed text-muted">{capture.detail}</p>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
   <section class="py-14 sm:py-16">
     <div class="mx-auto max-w-6xl px-6">
       <div class="reveal">
@@ -125,7 +162,7 @@ const jsonLd = [
           subtitle="Qué existe hoy y cuándo se actualizó esta página."
         />
         <p class="mt-6 max-w-3xl text-base leading-relaxed text-muted">
-          QR Libre está en pruebas ({qrlibre.version}) y la fecha de abajo dice cuándo se actualizó esta página por última vez. Ya hay versiones firmadas de las dos ediciones, el código es público y reconoce los avisos de Nequi y Bancolombia. La lite suma el camino por correo para los bancos que mandan un aviso por correo.
+          QR Libre está en pruebas ({qrlibre.version}) y la fecha de abajo dice cuándo se actualizó esta página por última vez. Ya hay versiones firmadas de las dos ediciones, el código es público y reconoce los avisos de Nequi y Bancolombia. La lite suma el camino por correo para los bancos que mandan un aviso por correo. La versión actual suma la pestaña Cuentas con Radar 4×1000, el onboarding rediseñado y la sincronización del parlante con el celular principal.
         </p>
       </div>
       <div class="reveal-stagger mt-12">

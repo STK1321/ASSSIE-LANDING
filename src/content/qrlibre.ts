@@ -55,6 +55,8 @@ export const qrlibre: QrLibreContent = {
     "La edición full lee solo los avisos de las apps que actives. La edición lite no lee notificaciones: trabaja únicamente con el correo del banco.",
     "Sigue anunciando con la pantalla apagada y la app cerrada; se reanuda al abrir y después de reiniciar el teléfono.",
     "Guarda el historial en el teléfono y muestra el total del día, que puedes ocultar con un toque.",
+    "La pestaña Cuentas detecta tus cuentas de bancos y billeteras, muestra lo recibido y las salidas del mes y estima el 4×1000 de cada una; puedes marcar una sola cuenta como exenta.",
+    "Empareja un segundo teléfono como parlante: al conectar recibe los totales y los pagos ya registrados en el principal (monto, hora y app; nunca el texto del aviso).",
     "Funciona sin cuenta, sin anuncios y sin mensualidad."
   ],
   notWhat: [
@@ -120,6 +122,16 @@ export const qrlibre: QrLibreContent = {
       question: "¿Qué pasa con mis datos?",
       answer:
         "Los avisos y el historial quedan en tu teléfono. La app nunca sube el texto de tus notificaciones. Para la validación por correo se guarda un token revocable en el Keystore, y el servidor guarda las observaciones que ya llegaron por correo. La consulta de versión no lleva datos personales."
+    },
+    {
+      question: "¿Qué muestra la pestaña Cuentas?",
+      answer:
+        "Detecta las cuentas de bancos y billeteras que aparecen en los avisos y correos, muestra lo recibido y lo que salió en el mes, estima el 4×1000 según el tipo de cuenta y el cupo exento, y deja marcar una sola cuenta como exenta. Las salidas de Bancolombia por correo se leen con su destinatario; no se conecta a tu banco."
+    },
+    {
+      question: "¿El segundo teléfono ve lo mismo que el principal?",
+      answer:
+        "Al conectar, el parlante recibe del principal los totales de hoy, la semana y el mes y los pagos ya registrados (monto, hora y app), nunca el texto del aviso. Historial muestra esos pagos sincronizados; Cuentas indica que las cuentas y el 4×1000 se ven en el celular principal. Al reconectar no duplica pagos y no vuelve a anunciar los viejos."
     },
     {
       question: "¿Se actualiza sola?",

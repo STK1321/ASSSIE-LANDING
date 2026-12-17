@@ -6,7 +6,7 @@
 
 - **Qué es:** QR Libre es una app gratuita para Android que avisa en voz alta el monto de cada pago cuando entra por QR. Es un aviso de pago por voz o anunciador de pagos para comerciantes.
 - **Para quién:** comercios y trabajadores independientes en Colombia que cobran por QR y no pueden mirar el teléfono en medio de la atención.
-- **Cómo funciona:** la edición full lee las notificaciones de pago de las apps que actives (por ejemplo Nequi y Bancolombia). La edición lite lee solo los avisos del banco que reenvías por correo. Las dos dicen el monto en voz alta, guardan el historial y muestran el total del día.
+- **Cómo funciona:** la edición full lee las notificaciones de pago de las apps que actives (por ejemplo Nequi y Bancolombia). La edición lite lee solo los avisos del banco que reenvías por correo. Las dos dicen el monto en voz alta, guardan el historial y muestran el total del día. La pestaña Cuentas detecta cuentas y estima el 4×1000 del mes; un segundo teléfono emparejado como parlante recibe los totales y los pagos recibidos del principal (monto, hora y app, nunca el texto del aviso).
 - **Funciona sin internet:** la full lee notificaciones que ya llegan al teléfono, sin conexión. La lite y la validación por correo consultan el servidor cada 5 segundos enchufado o cada 15 segundos con batería.
 - **Precio:** gratis, sin cuenta, sin anuncios y sin mensualidad. Código abierto con licencia MIT. APK firmada fuera de Play Store.
 - **Límite importante:** no confirma pagos, no se conecta a cuentas bancarias ni consulta saldos. Un aviso del banco o un correo son una observación, no una confirmación; el comprobante y el saldo siguen siendo los del banco.
