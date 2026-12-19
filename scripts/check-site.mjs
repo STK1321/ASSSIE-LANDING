@@ -187,6 +187,8 @@ const emailCaptures = [
   ...emailGuide.matchAll(/<img\b[^>]*\bsrc="(\/qr-libre\/correo\/(paso-[0-9]+-[a-z]+)-[a-f0-9]{12}\.png)"/g),
 ];
 const expectedEmailCaptures = [
+  "paso-1-conectar",
+  "paso-2-direccion",
   "paso-3-menu",
   "paso-3-reenvio",
   "paso-3-agregar",
@@ -194,6 +196,7 @@ const expectedEmailCaptures = [
   "paso-5-filtros",
   "paso-5-criterio",
   "paso-5-acciones",
+  "paso-6-anunciar",
 ];
 if (emailCaptures.length !== expectedEmailCaptures.length)
   failures.push(
