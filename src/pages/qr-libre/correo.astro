@@ -6,20 +6,50 @@ import { site } from "@/content/site";
 
 const canonical = `${site.url}/qr-libre/correo`;
 const sender = "alertasynotificaciones@ayn.notificacionesbancolombia.com";
-const steps = [
+type StepImage = {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  size?: "sm" | "md";
+};
+type Step = {
+  title: string;
+  body: string[];
+  images?: StepImage[];
+};
+const steps: Step[] = [
   {
     title: "Vinculá el teléfono en la app",
     body: [
       "Abrí QR Libre y entrá a Ajustes → Validación reforzada.",
       "Escribí el correo del comercio, el mismo donde llegan los avisos del banco, y tocá Enviar código.",
       "Pegá el código de 6 dígitos que llega a ese correo y tocá Validar."
+    ],
+    images: [
+      {
+        src: "/qr-libre/correo/paso-1-conectar-47aebc02cb99.png",
+        alt: "Pantalla Validación reforzada de QR Libre con el campo Correo del comercio y el botón Enviar código marcados en naranja.",
+        width: 1080,
+        height: 1400,
+        size: "md"
+      }
     ]
   },
   {
     title: "Copiá tu dirección de ingesta",
     body: [
       "En la misma pantalla aparece Tu dirección de ingesta.",
-      "Tocá Copiar dirección. Es la dirección a la que vas a reenviar los correos del banco. No es tu contraseña ni tu token."
+      "Tocá Copiar. Es la dirección a la que vas a reenviar los correos del banco. No es tu contraseña ni tu token."
+    ],
+    images: [
+      {
+        src: "/qr-libre/correo/paso-2-direccion-d779ea11d7ba.png",
+        alt: "Pantalla de Validación reforzada con Tu dirección de ingesta, una dirección de ejemplo y el botón Copiar marcado en naranja.",
+        width: 1080,
+        height: 680,
+        size: "md"
+      }
     ]
   },
   {
@@ -27,31 +57,90 @@ const steps = [
     body: [
       "En la computadora, abrí Gmail y tocá el engranaje de arriba a la derecha.",
       "Entrá a Ver todos los ajustes → Reenvío y correo POP/IMAP.",
-      "Tocá Agregar una dirección de reenvío, pegá la dirección de ingesta y seguí con Siguiente."
+      "Tocá Añadir una dirección de reenvío, pegá la dirección de ingesta y seguí con Siguiente."
+    ],
+    images: [
+      {
+        src: "/qr-libre/correo/paso-3-menu-38bb787d843c.png",
+        alt: "Menú Ajustes rápidos de Gmail con Ver todos los ajustes marcado en naranja.",
+        width: 352,
+        height: 178,
+        size: "sm"
+      },
+      {
+        src: "/qr-libre/correo/paso-3-reenvio-c2d0ea35c20f.png",
+        alt: "Configuración de Gmail en Reenvío y correo POP/IMAP con el botón Añadir una dirección de reenvío marcado en naranja.",
+        width: 1136,
+        height: 270
+      },
+      {
+        src: "/qr-libre/correo/paso-3-agregar-6f732882cb96.png",
+        alt: "Diálogo Añadir una dirección de reenvío de Gmail con una dirección de ejemplo y el botón Siguiente marcado en naranja.",
+        width: 560,
+        height: 244,
+        size: "md"
+      }
     ]
   },
   {
     title: "Confirmá el reenvío",
     body: [
-      "Gmail manda un correo de confirmación a la dirección de ingesta.",
-      "Ese correo llega a tu correo del comercio, con un enlace para confirmar.",
-      "Abrí el enlace una vez. Después podés borrar ese correo."
+      "Gmail manda la confirmación a la dirección de ingesta; QR Libre te la reenvía a tu correo del comercio con el asunto Confirmá el reenvío de Gmail para QR Libre.",
+      "Abrí ese correo y tocá el enlace de confirmación que empieza con mail-settings.google.com.",
+      "Después podés borrar ese correo. Si no llega en un minuto, revisá Spam y Promociones."
+    ],
+    images: [
+      {
+        src: "/qr-libre/correo/paso-4-confirmacion-5bbb2cec8a31.png",
+        alt: "Correo de QR Libre con el asunto Confirmá el reenvío de Gmail para QR Libre y las instrucciones para abrir el enlace de confirmación.",
+        width: 1040,
+        height: 330
+      }
     ]
   },
   {
     title: "Creá el filtro del banco",
     body: [
-      "Volvé a Configuración → Filtros y direcciones bloqueadas → Crear un filtro nuevo.",
+      "Volvé a Configuración → Filtros y direcciones bloqueadas y tocá Crear un filtro.",
       "En el campo De, pegá el remitente del banco. Podés copiarlo del recuadro de abajo.",
-      "Tocá Crear filtro, marcá Reenviar a y elegí tu dirección de ingesta. Guardá con Crear filtro."
+      "Tocá Crear filtro, marcá Reenviarlo a: y elegí tu dirección de ingesta. Guardá con Crear filtro."
+    ],
+    images: [
+      {
+        src: "/qr-libre/correo/paso-5-filtros-11c51e1638a2.png",
+        alt: "Configuración de Gmail en Filtros y direcciones bloqueadas con Crear un filtro marcado en naranja y un filtro de ejemplo ya configurado.",
+        width: 1136,
+        height: 290
+      },
+      {
+        src: "/qr-libre/correo/paso-5-criterio-cd2b2b4b2459.png",
+        alt: "Formulario de Gmail para crear un filtro con el remitente de Bancolombia pegado en el campo De y Crear filtro marcado en naranja.",
+        width: 720,
+        height: 360
+      },
+      {
+        src: "/qr-libre/correo/paso-5-acciones-4159036539c0.png",
+        alt: "Acciones del filtro en Gmail con Reenviarlo a marcado en naranja y la dirección de ingesta elegida.",
+        width: 720,
+        height: 571
+      }
     ]
   },
   {
     title: "Probá que llegue",
     body: [
-      "Cuando entre un pago, el correo se reenvía solo y la app lo dice en voz alta.",
-      "Si querés probar ya, reenviá a mano un aviso reciente del banco a tu dirección de ingesta.",
+      "Cuando entre un pago, el filtro reenvía el aviso solo y la app lo dice en voz alta.",
+      "No uses Reenviar a mano: Gmail cambia el remitente y el aviso se descarta. Para probar, hacé una transferencia o un pago de prueba por un monto bajo.",
       "En la app, activá Anunciar pagos por correo para escucharlo con la pantalla apagada."
+    ],
+    images: [
+      {
+        src: "/qr-libre/correo/paso-6-anunciar-adcc49748c92.png",
+        alt: "Ajuste Anunciar pagos por correo activado en la pantalla de Validación reforzada de QR Libre.",
+        width: 1080,
+        height: 370,
+        size: "md"
+      }
     ]
   }
 ];
@@ -93,6 +182,10 @@ const steps = [
           QR Libre nunca te pide la contraseña del correo ni la del banco. El reenvío se configura
           dentro de Gmail, no en la app.
         </p>
+        <p class="mt-2 text-sm leading-relaxed text-muted">
+          Las capturas son de Gmail en español y de QR Libre 0.8.15; el recuadro naranja marca dónde tocar.
+          La dirección de ingesta se muestra de ejemplo: usá la que te da la app.
+        </p>
       </div>
     </div>
   </section>
@@ -110,6 +203,26 @@ const steps = [
               {step.body.map((line) => (
                 <p class="text-sm leading-relaxed text-muted">{line}</p>
               ))}
+              {step.images?.length ? (
+                <div class="mt-4 space-y-4">
+                  {step.images.map((image) => (
+                    <figure
+                      class={`space-y-2 ${image.size === "sm" ? "mx-auto max-w-sm" : image.size === "md" ? "mx-auto max-w-xl" : ""}`}
+                    >
+                      <div class="overflow-hidden rounded-medium border border-divider bg-card">
+                        <img
+                          src={image.src}
+                          alt={image.alt}
+                          width={image.width}
+                          height={image.height}
+                          loading="lazy"
+                          class="h-auto w-full"
+                        />
+                      </div>
+                    </figure>
+                  ))}
+                </div>
+              ) : null}
             </div>
           </li>
         ))}
@@ -148,8 +261,12 @@ const steps = [
             <dd>Revisá Spam y Promociones. El enlace tarda un minuto; si no aparece, repetí el paso 3.</dd>
           </div>
           <div>
-            <dt class="font-semibold text-text">Gmail no deja elegir “Reenviar a”</dt>
+            <dt class="font-semibold text-text">Gmail no deja elegir “Reenviarlo a”</dt>
             <dd>La dirección todavía no está confirmada. Terminá primero el paso 4.</dd>
+          </div>
+          <div>
+            <dt class="font-semibold text-text">Reenvié un correo a mano y no suena</dt>
+            <dd>Reenviar a mano cambia el remitente a tu Gmail y el aviso se descarta. Usá el reenvío automático del paso 3 y el filtro del paso 5.</dd>
           </div>
           <div>
             <dt class="font-semibold text-text">La app no dice nada</dt>
@@ -157,7 +274,7 @@ const steps = [
           </div>
           <div>
             <dt class="font-semibold text-text">Llegó un pago pero no suena</dt>
-            <dd>Puede ser un envío o un retiro: la app solo anuncia pagos recibidos. Un correo nunca es una confirmación del banco.</dd>
+            <dd>Puede ser un envío o un retiro: la app solo anuncia pagos recibidos. Tampoco anuncia avisos que llegan más de 10 minutos tarde. Un correo nunca es una confirmación del banco.</dd>
           </div>
         </dl>
       </div>

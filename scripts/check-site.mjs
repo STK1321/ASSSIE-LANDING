@@ -179,6 +179,37 @@ mustContain(
   emailGuide,
   "alertasynotificaciones@ayn.notificacionesbancolombia.com",
 );
+mustContain("qr-libre email add forwarding", emailGuide, "Añadir una dirección de reenvío");
+mustContain("qr-libre email confirmation subject", emailGuide, "Confirmá el reenvío de Gmail para QR Libre");
+mustContain("qr-libre email forward action", emailGuide, "Reenviarlo a:");
+// Replaced screenshots need new URLs: browsers may retain old images for hours.
+const emailCaptures = [
+  ...emailGuide.matchAll(/<img\b[^>]*\bsrc="(\/qr-libre\/correo\/(paso-[0-9]+-[a-z]+)-[a-f0-9]{12}\.png)"/g),
+];
+const expectedEmailCaptures = [
+  "paso-1-conectar",
+  "paso-2-direccion",
+  "paso-3-menu",
+  "paso-3-reenvio",
+  "paso-3-agregar",
+  "paso-4-confirmacion",
+  "paso-5-filtros",
+  "paso-5-criterio",
+  "paso-5-acciones",
+  "paso-6-anunciar",
+];
+if (emailCaptures.length !== expectedEmailCaptures.length)
+  failures.push(
+    `qr-libre email captures: expected ${expectedEmailCaptures.length} fingerprinted image URLs, found ${emailCaptures.length}`,
+  );
+for (const name of expectedEmailCaptures) {
+  const capture = emailCaptures.find((match) => match[2] === name);
+  if (!capture) failures.push(`qr-libre email capture ${name}: missing fingerprinted image`);
+  else
+    await access(join(DIST, capture[1].slice(1))).catch(() =>
+      failures.push(`qr-libre email capture ${name}: missing image file`),
+    );
+}
 const install = pages.get("qr-libre/instalar/index.html") ?? "";
 mustContain("qr-libre install h1", install, "<h1");
 mustContain("qr-libre install play protect", install, "Play Protect");
