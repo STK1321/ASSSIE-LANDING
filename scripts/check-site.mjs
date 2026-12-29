@@ -181,16 +181,16 @@ mustContain(
 );
 mustContain("qr-libre email outlook", emailGuide, "Outlook");
 mustContain("qr-libre email outlook url", emailGuide, "outlook.live.com/mail");
-mustContain("qr-libre email outlook forwarding", emailGuide, "Habilitar reenvío");
+mustContain("qr-libre email outlook forwarding", emailGuide, "Habilitar el reenvío");
 mustContain("qr-libre email outlook menu", emailGuide, "Reenvío e IMAP");
 mustContain("qr-libre email outlook rules", emailGuide, "Agregar regla");
 mustContain("qr-libre email Nequi sender", emailGuide, "notificaciones@nequi.com.co");
 mustContain("qr-libre email BBVA sender", emailGuide, "notificacionesBreB@bbva.com");
 const outlookCaptures = [
-  ...emailGuide.matchAll(/src="(\/qr-libre\/correo\/outlook-paso-[3-5]-[a-z]+-[a-f0-9]{12}\.png)"/g),
+  ...emailGuide.matchAll(/src="(\/qr-libre\/correo\/outlook-paso-[3-6]-[a-z]+-[a-f0-9]{12}\.png)"/g),
 ];
-if (outlookCaptures.length !== 3) {
-  failures.push(`qr-libre email outlook captures: expected three fingerprinted images, found ${outlookCaptures.length}`);
+if (outlookCaptures.length !== 4) {
+  failures.push(`qr-libre email outlook captures: expected four fingerprinted images, found ${outlookCaptures.length}`);
 }
 for (const capture of outlookCaptures) {
   await access(join(DIST, capture[1].slice(1))).catch(() =>
