@@ -1,0 +1,106 @@
+---
+import ProductLayout from "@/layouts/ProductLayout.astro";
+import { site } from "@/content/site";
+
+// Google Play links here from the store listing: the page must name the app and
+// the developer, give the steps, and say what is deleted and what is kept.
+const canonical = `${site.url}/qr-libre/eliminar-cuenta`;
+const whatsappHref = `https://wa.me/${site.whatsapp.replace(/\D/g, "")}`;
+const whatsappLabel = "+57 318 693 3354";
+const contactAddress = "hola@asssie.co";
+
+const steps = [
+  "Abre QR Libre y entra a Ajustes.",
+  "Toca tu perfil para abrir Mi cuenta.",
+  "Toca Eliminar cuenta y pide el código.",
+  "Escribe el código de 6 dígitos que llega al correo de tu cuenta y confirma.",
+];
+
+const deleted = [
+  {
+    title: "De inmediato",
+    detail: "Tu cuenta, con su correo y tu nombre, y todas las sesiones abiertas. También tu foto, que solo está en el teléfono donde haces el borrado.",
+  },
+  {
+    title: "Si vinculaste un comercio",
+    detail: "Se desconectan todos sus teléfonos en ese momento, no solo el tuyo. Su correo y su historial de pagos se eliminan del servidor en un máximo de 30 días.",
+  },
+  {
+    title: "Lo que queda en cada teléfono",
+    detail: "El historial guardado en el teléfono no se borra con la cuenta. Bórralo con “Vaciar historial” o desinstala la app.",
+  },
+];
+---
+<ProductLayout
+  title="Eliminar tu cuenta de QR Libre | ASSSIE"
+  description="Cómo eliminar tu cuenta de QR Libre o QR Libre Lite desde la app o sin ella, qué datos se borran y en cuánto tiempo."
+  canonical={canonical}
+>
+  <section class="py-14 sm:py-16">
+    <div class="mx-auto max-w-3xl px-6">
+      <div class="reveal space-y-6">
+        <p class="text-xs font-medium uppercase tracking-[0.2em] text-muted">QR Libre y QR Libre Lite</p>
+        <h1 class="font-display text-[clamp(2.5rem,6vw,4rem)] font-semibold leading-[0.98] tracking-[-0.03em] text-text">
+          Eliminar tu cuenta
+        </h1>
+        <p class="max-w-[65ch] text-lg leading-relaxed text-muted">
+          Puedes eliminar tu cuenta de QR Libre y sus datos cuando quieras, desde la app o escribiéndonos. QR Libre es
+          una app de {site.name}. El borrado no se puede deshacer.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-14 sm:py-16">
+    <div class="mx-auto max-w-3xl px-6">
+      <div class="space-y-14 sm:space-y-16">
+        <div class="reveal space-y-4">
+          <h2 class="font-display text-2xl font-semibold tracking-[-0.01em] text-text sm:text-3xl">Desde la app</h2>
+          <ol class="max-w-[68ch] list-decimal space-y-3 pl-5 text-base leading-relaxed text-muted">
+            {steps.map((step) => <li>{step}</li>)}
+          </ol>
+          <p class="max-w-[68ch] text-sm leading-relaxed text-muted">
+            Si no ves la opción, actualiza la app o pídelo sin ella.
+          </p>
+        </div>
+
+        <div class="reveal space-y-4">
+          <h2 class="font-display text-2xl font-semibold tracking-[-0.01em] text-text sm:text-3xl">Sin la app</h2>
+          <p class="max-w-[68ch] text-base leading-relaxed text-muted">
+            Escribe a <strong class="break-words text-text">{contactAddress}</strong> desde el correo de tu cuenta, con el
+            asunto “Eliminar mi cuenta de QR Libre”. Usamos ese correo para comprobar que la cuenta es tuya. Respondemos en
+            un máximo de 15 días hábiles.
+          </p>
+          <p class="max-w-[68ch] text-base leading-relaxed text-muted">
+            Si ya no tienes acceso a ese correo, escríbenos por WhatsApp al
+            <a class="font-semibold text-lemon hover:underline" href={whatsappHref} target="_blank" rel="noopener">{whatsappLabel}</a>.
+          </p>
+        </div>
+
+        <div class="reveal space-y-4">
+          <h2 class="font-display text-2xl font-semibold tracking-[-0.01em] text-text sm:text-3xl">Qué se borra</h2>
+          <dl class="max-w-[68ch] space-y-5 text-base leading-relaxed text-muted">
+            {deleted.map((item) => (
+              <div>
+                <dt class="font-semibold text-text">{item.title}</dt>
+                <dd>{item.detail}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+
+        <div class="reveal space-y-4">
+          <h2 class="font-display text-2xl font-semibold tracking-[-0.01em] text-text sm:text-3xl">Borrar solo una parte</h2>
+          <p class="max-w-[68ch] text-base leading-relaxed text-muted">
+            Para dejar de usar la validación por correo sin eliminar la cuenta, desconecta el teléfono desde los ajustes
+            de la app. La cuenta es opcional: sin ella puedes seguir usando Inicio, Historial y QR.
+          </p>
+          <p class="max-w-[68ch] text-base leading-relaxed text-muted">
+            El detalle de los datos está en la
+            <a class="font-semibold text-lemon hover:underline" href="/qr-libre/privacidad">privacidad de QR Libre</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</ProductLayout>

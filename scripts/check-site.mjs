@@ -8,6 +8,7 @@ const REQUIRED_ROUTES = [
   "qr-libre/index.html",
   "privacidad/index.html",
   "qr-libre/privacidad/index.html",
+  "qr-libre/eliminar-cuenta/index.html",
   "qr-libre/instalar/index.html",
   "qr-libre/correo/index.html",
   "qr-libre/pagos-por-voz/index.html",
@@ -304,12 +305,17 @@ mustContain("llms voice guide", llms, "/qr-libre/pagos-por-voz");
 mustContain("llms voice answer", llms, "aviso de pagos por voz");
 
 const sitemap = await readDist("sitemap.xml");
-const expectedLocs = [`${ORIGIN}/`, `${ORIGIN}/qr-libre`, `${ORIGIN}/qr-libre/pagos-por-voz`, `${ORIGIN}/privacidad`, `${ORIGIN}/qr-libre/privacidad`, `${ORIGIN}/qr-libre/instalar`, `${ORIGIN}/qr-libre/correo`];
+const expectedLocs = [`${ORIGIN}/`, `${ORIGIN}/qr-libre`, `${ORIGIN}/qr-libre/pagos-por-voz`, `${ORIGIN}/privacidad`, `${ORIGIN}/qr-libre/privacidad`, `${ORIGIN}/qr-libre/eliminar-cuenta`, `${ORIGIN}/qr-libre/instalar`, `${ORIGIN}/qr-libre/correo`];
 const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
 if (locs.length !== expectedLocs.length) failures.push(`sitemap.xml: expected ${expectedLocs.length} urls, found ${locs.length}`);
 for (const loc of expectedLocs) mustContain("sitemap", sitemap, `<loc>${loc}</loc>`);
 
 mustContain("footer privacy link", home, 'href="/privacidad"');
+// Google Play requires this page to name the app and the developer and to work without the app.
+const deletion = pages.get("qr-libre/eliminar-cuenta/index.html") ?? "";
+mustContain("deletion canonical", deletion, `<link rel="canonical" href="${ORIGIN}/qr-libre/eliminar-cuenta">`);
+for (const needle of ["QR Libre Lite", "ASSSIE", "Mi cuenta", "hola@asssie.co", "30 días"]) mustContain("deletion page", deletion, needle);
+mustContain("privacy deletion link", pages.get("qr-libre/privacidad/index.html") ?? "", 'href="/qr-libre/eliminar-cuenta"');
 mustContain("app privacy link", product, 'href="/qr-libre/privacidad"');
 
 // Scope the contact assertions to the contact section: the layout's font

@@ -20,7 +20,13 @@
   </url>
   <url>
     <loc>https://www.asssie.co/qr-libre/privacidad</loc>
-    <lastmod>2026-11-24</lastmod>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://www.asssie.co/qr-libre/eliminar-cuenta</loc>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
