@@ -4,12 +4,14 @@ import { qrlibre } from "@/content/qrlibre";
 import { site } from "@/content/site";
 
 const canonical = `${site.url}/qr-libre/privacidad`;
+// Date of this text, not of the app release: update it when the policy changes.
+const updated = "2026-12-29";
 const updatedLabel = new Intl.DateTimeFormat("es-CO", {
   day: "numeric",
   month: "long",
   year: "numeric",
   timeZone: "UTC",
-}).format(new Date(`${qrlibre.updated}T00:00:00Z`));
+}).format(new Date(`${updated}T00:00:00Z`));
 const whatsappHref = `https://wa.me/${site.whatsapp.replace(/\D/g, "")}`;
 const whatsappLabel = "+57 318 693 3354";
 ---
@@ -33,11 +35,11 @@ const whatsappLabel = "+57 318 693 3354";
         <p class="max-w-[65ch] text-lg leading-relaxed text-muted">
           Qué lee la app, qué guarda y qué no hace. El texto de tus avisos queda en tu teléfono; si emparejas otro
           dispositivo, solo el monto del pago y la app de origen salen por Bluetooth cifrados. La validación por correo
-          es opcional y solo lee los pagos que ya llegaron por correo. La lite no lee notificaciones: trabaja solo con
+          y la cuenta personal son opcionales. La lite no lee notificaciones: trabaja solo con
           ese camino.
         </p>
         <p class="text-sm text-muted">
-          Última actualización: <time datetime={qrlibre.updated}>{updatedLabel}</time>
+          Última actualización: <time datetime={updated}>{updatedLabel}</time>
         </p>
       </div>
     </div>
@@ -75,6 +77,11 @@ const whatsappLabel = "+57 318 693 3354";
             correo, el hash del token del dispositivo y el correo del comercio, para enviarte el código de vinculación.
           </p>
           <p class="max-w-[68ch] text-base leading-relaxed text-muted">
+            De cada aviso del banco, el servidor guarda el banco, el monto, la fecha y la referencia. También guarda los
+            últimos 4 dígitos de tu cuenta si el aviso los trae y, en los pagos que haces, el nombre o la llave del
+            destinatario.
+          </p>
+          <p class="max-w-[68ch] text-base leading-relaxed text-muted">
             Si desinstalas la app, Android borra esos datos del teléfono. El token del dispositivo se revoca con
             “Desconectar”.
           </p>
@@ -88,16 +95,41 @@ const whatsappLabel = "+57 318 693 3354";
             título ni el cuerpo de la notificación.
           </p>
           <p class="max-w-[68ch] text-base leading-relaxed text-muted">
-            La app usa internet para dos cosas. Con la validación por correo activa, se conecta por HTTPS a{" "}
-            <code>api.asssie.co</code> para vincular el teléfono, leer las observaciones que ya llegaron por correo y
-            consultar el estado de la sincronización. Al abrir, consulta también si hay una versión nueva: es una
-            petición sin datos personales ni identificadores. Envía el código de vinculación una vez y después el token
-            del dispositivo, que se guarda cifrado en el Keystore y puedes revocar desde la app.
+            La app se conecta por HTTPS a <code>api.asssie.co</code> para lo que tú actives: la cuenta personal, la
+            validación por correo y la validación de comprobantes. Al abrir, consulta también si hay una versión nueva:
+            es una petición sin datos personales ni identificadores. Con la validación por correo, envía el código de
+            vinculación una vez y después el token del dispositivo, que se guarda cifrado en el Keystore y puedes
+            revocar desde la app.
           </p>
           <p class="max-w-[68ch] text-base leading-relaxed text-muted">
             El código de 6 dígitos se envía a tu correo con Resend, que procesa la dirección del comercio y el código.
             Si agregas la dirección de ingesta como destino de reenvío en Gmail, Google manda una confirmación a esa
             dirección y el backend la reenvía a tu correo para que toques el enlace.
+          </p>
+          <p class="max-w-[68ch] text-base leading-relaxed text-muted">
+            Si escaneas el QR de un comprobante de Nequi, su contenido va al backend, que consulta a Nequi para validarlo.
+            No se guardan el QR ni el nombre de quien pagó; si el pago es nuevo, se guardan el monto, la fecha y la
+            referencia.
+          </p>
+          <p class="max-w-[68ch] text-base leading-relaxed text-muted">
+            Solo con el teléfono vinculado, Google (Firebase) le asigna a la app un identificador para despertarla cuando
+            llega un pago; ese aviso viaja vacío. La app también envía al backend un diagnóstico: el tipo y la traza del
+            último fallo, la versión, el modelo del teléfono y el estado de los permisos, la batería y el parlante. Nunca
+            incluye el texto de tus notificaciones. Al desvincular el teléfono deja de enviarse.
+          </p>
+        </div>
+
+        <div class="reveal space-y-4">
+          <h2 class="font-display text-2xl font-semibold tracking-[-0.01em] text-text sm:text-3xl">Cuenta personal (opcional)</h2>
+          <p class="max-w-[68ch] text-base leading-relaxed text-muted">
+            La app funciona sin cuenta. Si creas una, el servidor guarda tu correo personal, tu nombre y una sesión que
+            puedes cerrar. No hay contraseña: entras con un código de 6 dígitos que llega a tu correo. Tu foto se queda en
+            el teléfono.
+          </p>
+          <p class="max-w-[68ch] text-base leading-relaxed text-muted">
+            Puedes borrarla desde <strong>Mi cuenta → Eliminar cuenta</strong> o pedirlo sin la app. Los pasos y lo que se
+            borra están en{" "}
+            <a class="font-semibold text-lemon hover:underline" href="/qr-libre/eliminar-cuenta">Eliminar tu cuenta</a>.
           </p>
         </div>
 
@@ -125,7 +157,7 @@ const whatsappLabel = "+57 318 693 3354";
           <ul class="max-w-[68ch] space-y-4 text-base leading-relaxed text-muted">
             <li class="flex gap-3">
               <span class="mt-3 block h-px w-4 shrink-0 bg-muted/40" aria-hidden="true"></span>
-              <span>No pide cuenta ni contraseña.</span>
+              <span>No exige una cuenta ni usa contraseñas.</span>
             </li>
             <li class="flex gap-3">
               <span class="mt-3 block h-px w-4 shrink-0 bg-muted/40" aria-hidden="true"></span>
@@ -133,7 +165,7 @@ const whatsappLabel = "+57 318 693 3354";
             </li>
             <li class="flex gap-3">
               <span class="mt-3 block h-px w-4 shrink-0 bg-muted/40" aria-hidden="true"></span>
-              <span>No envía el contenido de los mensajes a un servidor ni a otro dispositivo sin cifrar.</span>
+              <span>No envía el contenido de tus notificaciones a un servidor ni a otro dispositivo sin cifrar.</span>
             </li>
             <li class="flex gap-3">
               <span class="mt-3 block h-px w-4 shrink-0 bg-muted/40" aria-hidden="true"></span>
@@ -176,16 +208,36 @@ const whatsappLabel = "+57 318 693 3354";
         </div>
 
         <div class="reveal space-y-4">
+          <h2 class="font-display text-2xl font-semibold tracking-[-0.01em] text-text sm:text-3xl">Cuánto tiempo se guarda en el servidor</h2>
+          <ul class="max-w-[68ch] list-disc space-y-3 pl-5 text-base leading-relaxed text-muted">
+            <li>
+              Pagos observados por correo o por comprobante, con los últimos 4 dígitos de la cuenta y el destinatario: 90
+              días.
+            </li>
+            <li>
+              Reportes de fallo de la app: 90 días. Si un reporte se abrió como incidencia en GitHub, esa copia no se borra
+              con este plazo.
+            </li>
+            <li>Cuenta personal: hasta que la elimines.</li>
+            <li>Correo del comercio y token del teléfono: hasta 30 días después de revocarlos.</li>
+            <li>El correo completo que reenvías no se guarda: se lee el pago y se descarta.</li>
+          </ul>
+        </div>
+
+        <div class="reveal space-y-4">
           <h2 class="font-display text-2xl font-semibold tracking-[-0.01em] text-text sm:text-3xl">Servicios externos</h2>
           <p class="max-w-[68ch] text-base leading-relaxed text-muted">
             Las tipografías de este sitio se cargan desde Google Fonts: para servirlas, Google recibe la dirección IP
             del visitante y datos del navegador.
           </p>
           <p class="max-w-[68ch] text-base leading-relaxed text-muted">
-            La app se conecta a <code>api.asssie.co</code> por HTTPS para la validación por correo y para consultar si
-            hay una versión nueva. El servidor guarda las observaciones que ya llegaron por correo, el hash del token y
-            el correo del comercio; no recibe el contenido de tus notificaciones. El código de vinculación se envía con
-            Resend.
+            El servidor de QR Libre lo opera {site.name}. Se apoya en Cloudflare para recibir los correos que reenvías, en
+            Resend para enviar los códigos, en Google (Firebase) para el aviso que despierta la app y en Nequi para validar
+            comprobantes.
+          </p>
+          <p class="max-w-[68ch] text-base leading-relaxed text-muted">
+            Un reporte de fallo también puede abrirse como incidencia en el repositorio público de QR Libre en GitHub.
+            Lleva el tipo y la traza del fallo, la versión y el modelo del teléfono, sin tu correo ni datos de tu cuenta.
           </p>
         </div>
 
@@ -194,7 +246,8 @@ const whatsappLabel = "+57 318 693 3354";
           <p class="max-w-[68ch] text-base leading-relaxed text-muted">
             Escríbenos por WhatsApp al
             <a class="font-semibold text-lemon hover:underline" href={whatsappHref} target="_blank" rel="noopener">{whatsappLabel}</a>.
-            Respondemos dudas sobre esta política y sobre el proyecto.
+            También puedes escribir a <strong class="break-words text-text">hola@asssie.co</strong> para consultar, corregir
+            o borrar tus datos. Respondemos dudas sobre esta política y sobre el proyecto.
           </p>
           <p class="text-sm text-muted">
             QR Libre es un proyecto de {site.name}.

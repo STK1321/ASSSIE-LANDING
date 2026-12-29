@@ -23,6 +23,7 @@
 - https://www.asssie.co/qr-libre/correo — Paso a paso para vincular el correo del comercio, reenviar los avisos del banco y crear el filtro en Gmail.
 - https://www.asssie.co/privacidad — Qué datos pide el sitio y cómo se tratan.
 - https://www.asssie.co/qr-libre/privacidad — Privacidad de la app QR Libre.
+- https://www.asssie.co/qr-libre/eliminar-cuenta — Cómo eliminar la cuenta opcional de QR Libre y qué datos se borran.
 
 ## Preguntas frecuentes
 
@@ -39,7 +40,7 @@ Instalá QR Libre full, activá el acceso a notificaciones y elegí las apps de 
 No. QR Libre solo avisa que llegó una notificación o un correo del banco; no consulta saldos, no se conecta a tu cuenta bancaria y no reemplaza el comprobante.
 
 ### ¿Es gratis y pide cuenta?
-Es gratis, sin cuenta, sin anuncios y sin mensualidad. El código es abierto con licencia MIT y la APK está firmada.
+Es gratis, sin anuncios y sin mensualidad. La cuenta personal es opcional y se puede eliminar. El código es abierto con licencia MIT y la APK está firmada.
 
 ## Contacto
 
