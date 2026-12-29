@@ -29,7 +29,7 @@ export const pagosVoz = {
     {
       title: "Reenviá los avisos del banco si usás correo",
       detail:
-        "Para el camino por correo, reenviá los avisos a tu dirección de ingesta o creá un filtro automático en Gmail. La app te muestra la dirección en Validación."
+        "Para el camino por correo, reenviá los avisos a tu dirección de ingesta o creá un filtro automático en Gmail u Outlook. La app te muestra la dirección en Validación."
     },
     {
       title: "Escuchá el pago en voz alta",
