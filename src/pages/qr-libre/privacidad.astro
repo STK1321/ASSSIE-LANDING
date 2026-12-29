@@ -77,6 +77,11 @@ const whatsappLabel = "+57 318 693 3354";
             correo, el hash del token del dispositivo y el correo del comercio, para enviarte el código de vinculación.
           </p>
           <p class="max-w-[68ch] text-base leading-relaxed text-muted">
+            De cada aviso del banco, el servidor guarda el banco, el monto, la fecha y la referencia. También guarda los
+            últimos 4 dígitos de tu cuenta si el aviso los trae y, en los pagos que haces, el nombre o la llave del
+            destinatario.
+          </p>
+          <p class="max-w-[68ch] text-base leading-relaxed text-muted">
             Si desinstalas la app, Android borra esos datos del teléfono. El token del dispositivo se revoca con
             “Desconectar”.
           </p>
@@ -205,8 +210,14 @@ const whatsappLabel = "+57 318 693 3354";
         <div class="reveal space-y-4">
           <h2 class="font-display text-2xl font-semibold tracking-[-0.01em] text-text sm:text-3xl">Cuánto tiempo se guarda en el servidor</h2>
           <ul class="max-w-[68ch] list-disc space-y-3 pl-5 text-base leading-relaxed text-muted">
-            <li>Pagos observados por correo o por comprobante: 90 días.</li>
-            <li>Reportes de fallo de la app: 90 días.</li>
+            <li>
+              Pagos observados por correo o por comprobante, con los últimos 4 dígitos de la cuenta y el destinatario: 90
+              días.
+            </li>
+            <li>
+              Reportes de fallo de la app: 90 días. Si un reporte se abrió como incidencia en GitHub, esa copia no se borra
+              con este plazo.
+            </li>
             <li>Cuenta personal: hasta que la elimines.</li>
             <li>Correo del comercio y token del teléfono: hasta 30 días después de revocarlos.</li>
             <li>El correo completo que reenvías no se guarda: se lee el pago y se descarta.</li>
@@ -223,6 +234,10 @@ const whatsappLabel = "+57 318 693 3354";
             El servidor de QR Libre lo opera {site.name}. Se apoya en Cloudflare para recibir los correos que reenvías, en
             Resend para enviar los códigos, en Google (Firebase) para el aviso que despierta la app y en Nequi para validar
             comprobantes.
+          </p>
+          <p class="max-w-[68ch] text-base leading-relaxed text-muted">
+            Un reporte de fallo también puede abrirse como incidencia en el repositorio público de QR Libre en GitHub.
+            Lleva el tipo y la traza del fallo, la versión y el modelo del teléfono, sin tu correo ni datos de tu cuenta.
           </p>
         </div>
 
