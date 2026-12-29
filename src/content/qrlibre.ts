@@ -101,7 +101,7 @@ export const qrlibre: QrLibreContent = {
     {
       question: "¿Cómo llega un pago por correo a la app?",
       answer:
-        "Vinculas el teléfono con el correo del comercio usando un código de 6 dígitos. Después reenvías los avisos del banco a tu dirección de ingesta, o armas una regla en Gmail. La app los consulta y los dice en voz alta."
+        "Vinculas el teléfono con el correo del comercio usando un código de 6 dígitos. Después reenvías los avisos del banco a tu dirección de ingesta, o armas una regla en Gmail u Outlook. La app los consulta y los dice en voz alta."
     },
     {
       question: "¿La lite lee mis notificaciones?",

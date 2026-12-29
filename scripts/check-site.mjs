@@ -179,6 +179,10 @@ mustContain(
   emailGuide,
   "alertasynotificaciones@ayn.notificacionesbancolombia.com",
 );
+mustContain("qr-libre email outlook", emailGuide, "Outlook");
+mustContain("qr-libre email outlook url", emailGuide, "outlook.live.com/mail");
+mustContain("qr-libre email outlook forwarding", emailGuide, "Habilitar reenvío");
+mustContain("qr-libre email outlook menu", emailGuide, "Reenvío e IMAP");
 mustContain("qr-libre email add forwarding", emailGuide, "Añadir una dirección de reenvío");
 mustContain("qr-libre email confirmation subject", emailGuide, "Confirmá el reenvío de Gmail para QR Libre");
 mustContain("qr-libre email forward action", emailGuide, "Reenviarlo a:");

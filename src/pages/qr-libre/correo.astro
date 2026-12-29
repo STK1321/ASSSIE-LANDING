@@ -6,6 +6,7 @@ import { site } from "@/content/site";
 
 const canonical = `${site.url}/qr-libre/correo`;
 const sender = "alertasynotificaciones@ayn.notificacionesbancolombia.com";
+const outlookUrl = "https://outlook.live.com/mail/?deeplink=mail%2F";
 type StepImage = {
   src: string;
   alt: string;
@@ -144,10 +145,43 @@ const steps: Step[] = [
     ]
   }
 ];
+
+const outlookSteps: Step[] = [
+  {
+    title: "Abrí Outlook y entrá a Configuración",
+    body: [
+      "En la computadora, abrí Outlook en outlook.live.com y tocá el engranaje de Configuración, arriba a la derecha.",
+      "Entrá a Correo → Reenvío. En Outlook.com puede aparecer como Reenvío e IMAP."
+    ]
+  },
+  {
+    title: "Activá el reenvío automático",
+    body: [
+      "Activá Habilitar reenvío, pegá tu dirección de ingesta y marcá Conservar una copia de los mensajes reenviados.",
+      "Tocá Guardar. Si Outlook pide verificar tu identidad o activar la verificación en dos pasos, completalo y volvé a Guardar."
+    ]
+  },
+  {
+    title: "Opcional: reenviá solo los avisos del banco",
+    body: [
+      "Entrá a Configuración → Correo → Reglas y creá una regla nueva.",
+      "Poné como condición el remitente del banco (De contiene) y como acción Redirigir a o Reenviar a, con tu dirección de ingesta.",
+      "Guardá la regla. Si aparece Redirigir a, usalo para que las respuestas sigan yendo al banco; si no, usá Reenviar a."
+    ]
+  },
+  {
+    title: "Probá que llegue",
+    body: [
+      "Hacé una transferencia o un pago de prueba por un monto bajo.",
+      "Cuando entre un pago, Outlook reenvía el aviso solo y la app lo dice en voz alta.",
+      "No uses Reenviar a mano: cambia el remitente y el aviso se descarta. En la app, activá Anunciar pagos por correo para escucharlo con la pantalla apagada."
+    ]
+  }
+];
 ---
 <ProductLayout
   title="Conectar el correo | Guía de QR Libre"
-  description="Paso a paso para vincular el correo del comercio, reenviar los avisos del banco a la dirección de ingesta y crear el filtro en Gmail."
+  description="Paso a paso para vincular el correo del comercio y reenviar los avisos del banco a la dirección de ingesta con Gmail u Outlook."
   canonical={canonical}
 >
   <section class="py-14 sm:py-16">
@@ -175,24 +209,49 @@ const steps: Step[] = [
         <h2 class="font-display text-xl font-semibold text-text">Antes de empezar</h2>
         <ul class="mt-4 space-y-2 text-sm leading-relaxed text-muted">
           <li>La cuenta de correo donde el banco manda los avisos.</li>
-          <li>La contraseña de esa cuenta, solo para entrar a Gmail.</li>
+          <li>La contraseña de esa cuenta, solo para entrar a Gmail u Outlook.</li>
           <li>La app QR Libre instalada y abierta.</li>
         </ul>
         <p class="mt-4 text-sm leading-relaxed text-muted">
           QR Libre nunca te pide la contraseña del correo ni la del banco. El reenvío se configura
-          dentro de Gmail, no en la app.
+          dentro de Gmail u Outlook, no en la app.
         </p>
         <p class="mt-2 text-sm leading-relaxed text-muted">
           Las capturas son de Gmail en español y de QR Libre 0.8.15; el recuadro naranja marca dónde tocar.
-          La dirección de ingesta se muestra de ejemplo: usá la que te da la app.
+          Para Outlook está el paso a paso más abajo. La dirección de ingesta se muestra de ejemplo: usá la que te da la app.
         </p>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="pb-6">
+    <div class="mx-auto max-w-3xl px-6">
+      <div class="reveal grid gap-3 sm:grid-cols-2">
+        <a
+          href="#gmail"
+          class="rounded-medium border border-divider bg-card px-5 py-4 text-sm font-semibold text-text transition-colors hover:bg-elevated"
+        >
+          Elegí tu correo: Gmail
+        </a>
+        <a
+          href="#outlook"
+          class="rounded-medium border border-divider bg-card px-5 py-4 text-sm font-semibold text-text transition-colors hover:bg-elevated"
+        >
+          Elegí tu correo: Outlook
+        </a>
       </div>
     </div>
   </section>
 
   <section id="pasos" class="py-14 sm:py-16">
     <div class="mx-auto max-w-3xl px-6">
-      <ol role="list" class="space-y-10">
+      <h2 id="gmail" class="font-display text-2xl font-semibold text-text sm:text-3xl">Si usás Gmail</h2>
+      <p class="mt-2 text-sm leading-relaxed text-muted">
+        Los pasos 1 y 2 son iguales para cualquier correo: vinculá el teléfono y copiá tu dirección de ingesta.
+        Si usás Gmail, seguí con estos pasos:
+      </p>
+      <ol role="list" class="mt-8 space-y-10">
         {steps.map((step, index) => (
           <li class="reveal grid gap-3 sm:grid-cols-[3rem_1fr]">
             <span class="flex h-10 w-10 items-center justify-center rounded-full bg-lemon font-display text-lg font-semibold text-onLemon">
@@ -228,6 +287,33 @@ const steps: Step[] = [
         ))}
       </ol>
 
+
+      <div id="outlook" class="reveal mt-16 border-t border-divider pt-12">
+        <h2 class="font-display text-2xl font-semibold text-text sm:text-3xl">Si usás Outlook</h2>
+        <p class="mt-2 text-sm leading-relaxed text-muted">
+          Los pasos 1 y 2 son los mismos: vinculá el teléfono y copiá tu dirección de ingesta.
+          Después configurá Outlook en la computadora.
+        </p>
+        <div class="mt-4">
+          <Button href={outlookUrl}>Abrir Outlook</Button>
+        </div>
+        <ol role="list" class="mt-8 space-y-10">
+          {outlookSteps.map((step, index) => (
+            <li class="grid gap-3 sm:grid-cols-[3rem_1fr]">
+              <span class="flex h-10 w-10 items-center justify-center rounded-full bg-lemon font-display text-lg font-semibold text-onLemon">
+                {index + 3}
+              </span>
+              <div class="space-y-2">
+                <h3 class="font-display text-lg font-semibold text-text">{step.title}</h3>
+                {step.body.map((line) => (
+                  <p class="text-sm leading-relaxed text-muted">{line}</p>
+                ))}
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+
       <div class="reveal mt-12 space-y-4 rounded-medium border border-divider p-6">
         <h2 class="font-display text-lg font-semibold text-text">Remitente de Bancolombia</h2>
         <p class="text-sm leading-relaxed text-muted">
@@ -257,16 +343,20 @@ const steps: Step[] = [
         <h2 class="font-display text-2xl font-semibold text-text sm:text-3xl">Si algo no funciona</h2>
         <dl class="space-y-5 text-sm leading-relaxed text-muted">
           <div>
-            <dt class="font-semibold text-text">No llega el correo de confirmación</dt>
-            <dd>Revisá Spam y Promociones. El enlace tarda un minuto; si no aparece, repetí el paso 3.</dd>
+            <dt class="font-semibold text-text">No llega el correo de confirmación de Gmail</dt>
+            <dd>Revisá Spam y Promociones. El enlace tarda un minuto; si no aparece, repetí el paso 3. En Outlook no hay enlace de confirmación: se activa directo en Correo → Reenvío.</dd>
           </div>
           <div>
             <dt class="font-semibold text-text">Gmail no deja elegir “Reenviarlo a”</dt>
             <dd>La dirección todavía no está confirmada. Terminá primero el paso 4.</dd>
           </div>
           <div>
+            <dt class="font-semibold text-text">Outlook pide verificar la identidad o activar la verificación en dos pasos</dt>
+            <dd>Completá lo que pide Microsoft y volvé a Guardar. En Outlook.com el reenvío puede aparecer como Correo → Reenvío e IMAP.</dd>
+          </div>
+          <div>
             <dt class="font-semibold text-text">Reenvié un correo a mano y no suena</dt>
-            <dd>Reenviar a mano cambia el remitente a tu Gmail y el aviso se descarta. Usá el reenvío automático del paso 3 y el filtro del paso 5.</dd>
+            <dd>Reenviar a mano cambia el remitente a tu Gmail u Outlook y el aviso se descarta. Usá el reenvío automático del paso 3 y, si querés filtrar por banco, el filtro o la regla del paso 5.</dd>
           </div>
           <div>
             <dt class="font-semibold text-text">La app no dice nada</dt>
