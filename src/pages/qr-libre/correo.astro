@@ -5,7 +5,23 @@ import { qrlibre } from "@/content/qrlibre";
 import { site } from "@/content/site";
 
 const canonical = `${site.url}/qr-libre/correo`;
-const sender = "alertasynotificaciones@ayn.notificacionesbancolombia.com";
+const senders = [
+  {
+    bank: "Bancolombia",
+    address: "alertasynotificaciones@ayn.notificacionesbancolombia.com",
+    note: "Pagos recibidos, transferencias y pagos por QR."
+  },
+  {
+    bank: "Nequi",
+    address: "notificaciones@nequi.com.co",
+    note: "Pagos recibidos por Bre-B y ventas por QR Negocios."
+  },
+  {
+    bank: "BBVA",
+    address: "notificacionesBreB@bbva.com",
+    note: "Pagos recibidos por Bre-B."
+  }
+];
 const outlookUrl = "https://outlook.live.com/mail/?deeplink=mail%2F";
 type StepImage = {
   src: string;
@@ -152,13 +168,31 @@ const outlookSteps: Step[] = [
     body: [
       "En la computadora, abrí Outlook en outlook.live.com y tocá el engranaje de Configuración, arriba a la derecha.",
       "Entrá a Correo → Reenvío. En Outlook.com puede aparecer como Reenvío e IMAP."
+    ],
+    images: [
+      {
+        src: "/qr-libre/correo/outlook-paso-3-menu-dbb8c79bb7f2.png",
+        alt: "Configuración de Outlook con las categorías Cuenta, General, Correo, Calendario y Contactos, y el menú de Correo con Reenvío e IMAP.",
+        width: 834,
+        height: 1116,
+        size: "sm"
+      }
     ]
   },
   {
     title: "Activá el reenvío automático",
     body: [
+      "Outlook puede pedirte Iniciar sesión y comprobar la cuenta antes de mostrar la pantalla, como en la captura.",
       "Activá Habilitar reenvío, pegá tu dirección de ingesta y marcá Conservar una copia de los mensajes reenviados.",
       "Tocá Guardar. Si Outlook pide verificar tu identidad o activar la verificación en dos pasos, completalo y volvé a Guardar."
+    ],
+    images: [
+      {
+        src: "/qr-libre/correo/outlook-paso-4-reenvio-f0fc674c4ec2.png",
+        alt: "Pantalla Reenvío e IMAP de Outlook con el aviso para iniciar sesión y comprobar la cuenta antes de reenviar.",
+        width: 1811,
+        height: 947
+      }
     ]
   },
   {
@@ -167,6 +201,14 @@ const outlookSteps: Step[] = [
       "Entrá a Configuración → Correo → Reglas y creá una regla nueva.",
       "Poné como condición el remitente del banco (De contiene) y como acción Redirigir a o Reenviar a, con tu dirección de ingesta.",
       "Guardá la regla. Si aparece Redirigir a, usalo para que las respuestas sigan yendo al banco; si no, usá Reenviar a."
+    ],
+    images: [
+      {
+        src: "/qr-libre/correo/outlook-paso-5-reglas-ba5ca3970343.png",
+        alt: "Configuración de Reglas de Outlook con el botón Agregar regla y una regla de ejemplo llamada QR Libre ingesta.",
+        width: 1811,
+        height: 758
+      }
     ]
   },
   {
@@ -308,6 +350,26 @@ const outlookSteps: Step[] = [
                 {step.body.map((line) => (
                   <p class="text-sm leading-relaxed text-muted">{line}</p>
                 ))}
+                {step.images?.length ? (
+                  <div class="mt-4 space-y-4">
+                    {step.images.map((image) => (
+                      <figure
+                        class={`space-y-2 ${image.size === "sm" ? "mx-auto max-w-sm" : image.size === "md" ? "mx-auto max-w-xl" : ""}`}
+                      >
+                        <div class="overflow-hidden rounded-medium border border-divider bg-card">
+                          <img
+                            src={image.src}
+                            alt={image.alt}
+                            width={image.width}
+                            height={image.height}
+                            loading="lazy"
+                            class="h-auto w-full"
+                          />
+                        </div>
+                      </figure>
+                    ))}
+                  </div>
+                ) : null}
               </div>
             </li>
           ))}
@@ -315,20 +377,28 @@ const outlookSteps: Step[] = [
       </div>
 
       <div class="reveal mt-12 space-y-4 rounded-medium border border-divider p-6">
-        <h2 class="font-display text-lg font-semibold text-text">Remitente de Bancolombia</h2>
+        <h2 class="font-display text-lg font-semibold text-text">Remitentes de los bancos que ya reconocemos</h2>
         <p class="text-sm leading-relaxed text-muted">
-          Si el banco es Bancolombia y en la alerta aparece <em>Alertas y Notificaciones</em>, el filtro va con
-          este remitente:
+          Si usás Gmail, poné el remitente del banco en el campo De del filtro. Si usás Outlook, usalo en la
+          condición De contiene de la regla. Podés copiarlo con el botón.
         </p>
-        <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
-          <code class="block flex-1 break-all rounded-medium bg-elevated px-3 py-2 text-xs text-text">{sender}</code>
-          <button
-            type="button"
-            class="copy-address inline-flex min-h-[44px] items-center justify-center rounded-full border border-divider px-4 text-sm font-semibold text-text transition-colors hover:bg-elevated"
-            data-address={sender}
-          >
-            Copiar remitente
-          </button>
+        <div class="space-y-4">
+          {senders.map((bank) => (
+            <div class="space-y-2">
+              <p class="text-sm font-semibold text-text">{bank.bank}</p>
+              <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
+                <code class="block flex-1 break-all rounded-medium bg-elevated px-3 py-2 text-xs text-text">{bank.address}</code>
+                <button
+                  type="button"
+                  class="copy-address inline-flex min-h-[44px] items-center justify-center rounded-full border border-divider px-4 text-sm font-semibold text-text transition-colors hover:bg-elevated"
+                  data-address={bank.address}
+                >
+                  Copiar remitente
+                </button>
+              </div>
+              <p class="text-xs leading-relaxed text-muted">{bank.note}</p>
+            </div>
+          ))}
         </div>
         <p class="text-xs leading-relaxed text-muted">
           ¿Otro banco? Usá la dirección desde la que te llega el aviso. Copiala tal cual, sin cambiar nada.
