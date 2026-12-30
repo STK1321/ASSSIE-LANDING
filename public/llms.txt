@@ -8,7 +8,7 @@
 - **Para quién:** comercios y trabajadores independientes en Colombia que cobran por QR y no pueden mirar el teléfono en medio de la atención.
 - **Cómo funciona:** la edición full lee las notificaciones de pago de las apps que actives (por ejemplo Nequi y Bancolombia). La edición lite lee solo los avisos del banco que reenvías por correo. Las dos dicen el monto en voz alta, guardan el historial y muestran el total del día. La pestaña Cuentas detecta cuentas y estima el 4×1000 del mes; un segundo teléfono emparejado como parlante recibe los totales y los pagos recibidos del principal (monto, hora y app, nunca el texto del aviso).
 - **Funciona sin internet:** la full lee notificaciones que ya llegan al teléfono, sin conexión. La lite y la validación por correo consultan el servidor cada 5 segundos enchufado o cada 15 segundos con batería.
-- **Precio:** gratis, sin cuenta, sin anuncios y sin mensualidad. Código abierto con licencia MIT. APK firmada fuera de Play Store.
+- **Precio:** gratis, sin cuenta, sin anuncios y sin mensualidad. La base de la app es de código abierto (MIT); la validación de comprobantes es de ASSSIE. APK firmada fuera de Play Store.
 - **Límite importante:** no confirma pagos, no se conecta a cuentas bancarias ni consulta saldos. Un aviso del banco o un correo son una observación, no una confirmación; el comprobante y el saldo siguen siendo los del banco.
 - **Privacidad:** el texto de las notificaciones queda en el teléfono y la app nunca lo sube. Con validación por correo, el servidor guarda las observaciones que ya llegaron por correo, el hash del token y el correo del comercio.
 - **Descarga:** https://www.asssie.co/qr-libre/instalar
@@ -17,7 +17,7 @@
 ## Páginas
 
 - https://www.asssie.co/ — Qué construye ASSSIE, las herramientas públicas y cómo trabajar con nosotros.
-- https://www.asssie.co/qr-libre — QR Libre: app de Android que avisa en voz alta cuando entra un pago por QR. Edición full (lee notificaciones) y lite (solo correo).
+- https://www.asssie.co/qr-libre — QR Libre: app de Android que avisa en voz alta cuando entra un pago por QR. Edición full (lee notificaciones y valida comprobantes de Nequi o Daviplata) y lite (solo correo).
 - https://www.asssie.co/qr-libre/pagos-por-voz — Guía sobre el aviso de pagos por voz para comerciantes: cómo funciona, ediciones full y lite, bancos compatibles, límites y preguntas frecuentes.
 - https://www.asssie.co/qr-libre/instalar — Guía de instalación de la APK firmada y qué hacer si Play Protect bloquea la instalación.
 - https://www.asssie.co/qr-libre/correo — Paso a paso para vincular el correo del comercio, reenviar los avisos del banco y crear el filtro en Gmail.
@@ -44,7 +44,7 @@ No. QR Libre solo avisa que llegó una notificación o un correo del banco; no c
 Sí, en la app oficial. Podés escanear el QR del comprobante o validar una foto; la app consulta a Nequi o Daviplata para verificar el pago y lo registra en el historial. No se guarda el QR crudo ni el nombre del pagador. La edición pública de GitHub no incluye esta función.
 
 ### ¿Es gratis y pide cuenta?
-Es gratis, sin anuncios y sin mensualidad. La cuenta personal es opcional y se puede eliminar. El código es abierto con licencia MIT y la APK está firmada.
+Es gratis, sin anuncios y sin mensualidad. La cuenta personal es opcional y se puede eliminar. La base de la app es de código abierto (MIT); la validación de comprobantes es de ASSSIE. La APK está firmada.
 
 ## Contacto
 

@@ -84,7 +84,7 @@ export const pagosVoz = {
     {
       question: "¿QR Libre es gratis? ¿Pide cuenta o suscripción?",
       answer:
-        "Es gratis, sin cuenta, sin anuncios y sin mensualidad. El código es abierto con licencia MIT y el APK está firmado. Se instala fuera de Play Store; la guía de instalación explica qué hacer si Play Protect lo bloquea."
+        "Es gratis, sin cuenta, sin anuncios y sin mensualidad. La base de la app es de código abierto (MIT); la validación de comprobantes es de ASSSIE. El APK está firmado. Se instala fuera de Play Store; la guía de instalación explica qué hacer si Play Protect lo bloquea."
     },
     {
       question: "¿QR Libre confirma que el pago llegó a mi cuenta?",

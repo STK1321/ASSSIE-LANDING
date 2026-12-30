@@ -62,7 +62,6 @@ export const buildSoftwareApplicationSchema = () => ({
   operatingSystem: "Android",
   softwareVersion: qrlibre.version,
   isAccessibleForFree: true,
-  license: "https://opensource.org/licenses/MIT",
   url: `${site.url}/qr-libre`,
   // The repo is still private; never publish a placeholder code repository.
   ...(qrlibre.repo ? { codeRepository: qrlibre.repo } : {})
