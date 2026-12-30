@@ -21,6 +21,7 @@
 - https://www.asssie.co/qr-libre/pagos-por-voz — Guía sobre el aviso de pagos por voz para comerciantes: cómo funciona, ediciones full y lite, bancos compatibles, límites y preguntas frecuentes.
 - https://www.asssie.co/qr-libre/instalar — Guía de instalación de la APK firmada y qué hacer si Play Protect bloquea la instalación.
 - https://www.asssie.co/qr-libre/correo — Paso a paso para vincular el correo del comercio, reenviar los avisos del banco y crear el filtro en Gmail.
+- https://www.asssie.co/qr-libre/comprobante — Guía para validar un comprobante de Nequi o Daviplata con el QR o con una foto en la app oficial de QR Libre.
 - https://www.asssie.co/privacidad — Qué datos pide el sitio y cómo se tratan.
 - https://www.asssie.co/qr-libre/privacidad — Privacidad de la app QR Libre.
 - https://www.asssie.co/qr-libre/eliminar-cuenta — Cómo eliminar la cuenta opcional de QR Libre y qué datos se borran.
@@ -39,6 +40,9 @@ Instalá QR Libre full, activá el acceso a notificaciones y elegí las apps de 
 ### ¿QR Libre confirma que el pago llegó a mi cuenta?
 No. QR Libre solo avisa que llegó una notificación o un correo del banco; no consulta saldos, no se conecta a tu cuenta bancaria y no reemplaza el comprobante.
 
+### ¿QR Libre puede validar un comprobante de Nequi o Daviplata?
+Sí, en la app oficial. Podés escanear el QR del comprobante o validar una foto; la app consulta a Nequi o Daviplata para verificar el pago y lo registra en el historial. No se guarda el QR crudo ni el nombre del pagador. La edición pública de GitHub no incluye esta función.
+
 ### ¿Es gratis y pide cuenta?
 Es gratis, sin anuncios y sin mensualidad. La cuenta personal es opcional y se puede eliminar. El código es abierto con licencia MIT y la APK está firmada.
 
@@ -51,4 +55,4 @@ https://wa.me/573186933354
 
 El repositorio de QR Libre es público: https://github.com/ASSSIE-SAS/qr-libre — licencia MIT.
 
-Última actualización: 2026-12-17
+Última actualización: 2026-12-29
