@@ -11,6 +11,7 @@ const REQUIRED_ROUTES = [
   "qr-libre/eliminar-cuenta/index.html",
   "qr-libre/instalar/index.html",
   "qr-libre/correo/index.html",
+  "qr-libre/comprobante/index.html",
   "qr-libre/pagos-por-voz/index.html",
 ];
 const FORBIDDEN = ["asssie.com", "Descripción corta", "Ver +1 mas", "soluciones integrales", "transformación digital"];
@@ -151,6 +152,7 @@ mustContain("qr-libre approved logo", product, 'src="/qr-libre/logo.png"');
 mustContain("qr-libre logo alternative text", product, 'alt="QR Libre"');
 mustContain("qr-libre install link", product, 'href="/qr-libre/instalar"');
 mustContain("qr-libre email link", product, 'href="/qr-libre/correo"');
+mustContain("qr-libre receipt link", product, 'href="/qr-libre/comprobante"');
 const voicePage = pages.get("qr-libre/pagos-por-voz/index.html") ?? "";
 mustContain("voice canonical", voicePage, `<link rel="canonical" href="${ORIGIN}/qr-libre/pagos-por-voz">`);
 mustContain("voice h1", voicePage, "<h1");
@@ -229,6 +231,38 @@ for (const name of expectedEmailCaptures) {
       failures.push(`qr-libre email capture ${name}: missing image file`),
     );
 }
+// Replaced screenshots need new URLs: browsers may retain old images for hours.
+const receiptGuide = pages.get("qr-libre/comprobante/index.html") ?? "";
+mustContain("qr-libre receipt canonical", receiptGuide, `<link rel="canonical" href="${ORIGIN}/qr-libre/comprobante">`);
+mustContain("qr-libre receipt h1", receiptGuide, "<h1");
+mustContain("qr-libre receipt button", receiptGuide, "Validar comprobante");
+mustContain("qr-libre receipt camera option", receiptGuide, "Validar QR con cámara");
+mustContain("qr-libre receipt photo option", receiptGuide, "Validar foto del comprobante");
+mustContain("qr-libre receipt providers", receiptGuide, "Nequi o Daviplata");
+mustContain("qr-libre receipt official", receiptGuide, "app oficial");
+mustContain("qr-libre receipt photo result", receiptGuide, "Pago confirmado por aviso");
+const receiptCaptures = [
+  ...receiptGuide.matchAll(/<img\b[^>]*\bsrc="(\/qr-libre\/comprobante\/(paso-[0-9]+-[a-z]+)-[a-f0-9]{12}\.(?:png|jpg))"/g),
+];
+const expectedReceiptCaptures = [
+  "paso-1-inicio",
+  "paso-1-qr",
+  "paso-2-elegir",
+  "paso-3-escaner",
+  "paso-4-aviso",
+];
+if (receiptCaptures.length !== expectedReceiptCaptures.length)
+  failures.push(
+    `qr-libre receipt captures: expected ${expectedReceiptCaptures.length} fingerprinted image URLs, found ${receiptCaptures.length}`,
+  );
+for (const name of expectedReceiptCaptures) {
+  const capture = receiptCaptures.find((match) => match[2] === name);
+  if (!capture) failures.push(`qr-libre receipt capture ${name}: missing fingerprinted image`);
+  else
+    await access(join(DIST, capture[1].slice(1))).catch(() =>
+      failures.push(`qr-libre receipt capture ${name}: missing image file`),
+    );
+}
 const install = pages.get("qr-libre/instalar/index.html") ?? "";
 mustContain("qr-libre install h1", install, "<h1");
 mustContain("qr-libre install play protect", install, "Play Protect");
@@ -303,9 +337,10 @@ const llms = await readDist("llms.txt");
 mustContain("llms", llms, "/qr-libre");
 mustContain("llms voice guide", llms, "/qr-libre/pagos-por-voz");
 mustContain("llms voice answer", llms, "aviso de pagos por voz");
+mustContain("llms receipt guide", llms, "/qr-libre/comprobante");
 
 const sitemap = await readDist("sitemap.xml");
-const expectedLocs = [`${ORIGIN}/`, `${ORIGIN}/qr-libre`, `${ORIGIN}/qr-libre/pagos-por-voz`, `${ORIGIN}/privacidad`, `${ORIGIN}/qr-libre/privacidad`, `${ORIGIN}/qr-libre/eliminar-cuenta`, `${ORIGIN}/qr-libre/instalar`, `${ORIGIN}/qr-libre/correo`];
+const expectedLocs = [`${ORIGIN}/`, `${ORIGIN}/qr-libre`, `${ORIGIN}/qr-libre/pagos-por-voz`, `${ORIGIN}/privacidad`, `${ORIGIN}/qr-libre/privacidad`, `${ORIGIN}/qr-libre/eliminar-cuenta`, `${ORIGIN}/qr-libre/instalar`, `${ORIGIN}/qr-libre/correo`, `${ORIGIN}/qr-libre/comprobante`];
 const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
 if (locs.length !== expectedLocs.length) failures.push(`sitemap.xml: expected ${expectedLocs.length} urls, found ${locs.length}`);
 for (const loc of expectedLocs) mustContain("sitemap", sitemap, `<loc>${loc}</loc>`);

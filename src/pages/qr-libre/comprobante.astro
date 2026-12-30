@@ -1,0 +1,277 @@
+---
+import ProductLayout from "@/layouts/ProductLayout.astro";
+import Button from "@/components/atoms/Button.astro";
+import { qrlibre } from "@/content/qrlibre";
+import { site } from "@/content/site";
+
+const canonical = `${site.url}/qr-libre/comprobante`;
+const whatsappHref = `https://wa.me/${site.whatsapp.replace(/\D/g, "")}`;
+type StepImage = {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  size?: "sm" | "md";
+};
+type Step = {
+  title: string;
+  body: string[];
+  images?: StepImage[];
+};
+const steps: Step[] = [
+  {
+    title: "Abrí QR Libre y tocá Validar comprobante",
+    body: [
+      "En Inicio, el botón Validar comprobante está debajo del saldo de hoy.",
+      "También lo encontrás en la pestaña QR, en la tarjeta Validar comprobante."
+    ],
+    images: [
+      {
+        src: "/qr-libre/comprobante/paso-1-inicio-2db5da9e7968.png",
+        alt: "Pantalla de Inicio de QR Libre con el botón Validar comprobante marcado en naranja.",
+        width: 1080,
+        height: 900,
+        size: "md"
+      },
+      {
+        src: "/qr-libre/comprobante/paso-1-qr-b4d4404d19aa.png",
+        alt: "Pestaña QR de QR Libre con la tarjeta Validar comprobante y el botón marcado en naranja.",
+        width: 1080,
+        height: 500,
+        size: "md"
+      }
+    ]
+  },
+  {
+    title: "Elegí Validar QR con cámara",
+    body: [
+      "Se abren dos botones: Validar QR con cámara y Validar foto del comprobante.",
+      "Para leer el QR del comprobante, tocá Validar QR con cámara. Si no podés usar la cámara, usá Validar foto del comprobante (paso 5)."
+    ],
+    images: [
+      {
+        src: "/qr-libre/comprobante/paso-2-elegir-bbf3eb54492d.png",
+        alt: "Dos botones flotantes de QR Libre, Validar QR con cámara y Validar foto del comprobante, marcados en naranja.",
+        width: 1080,
+        height: 440,
+        size: "md"
+      }
+    ]
+  },
+  {
+    title: "Apuntá la cámara al QR del comprobante",
+    body: [
+      "La app abre la cámara con el aviso «Escanea el QR del comprobante de Nequi o Daviplata».",
+      "En Nequi o Daviplata, abrí el comprobante del pago y mostrá su QR. Apuntá la cámara a ese QR.",
+      "La primera vez, Android pide permiso de cámara: elegí Mientras la app está en uso."
+    ],
+    images: [
+      {
+        src: "/qr-libre/comprobante/paso-3-escaner-5de77470c8a7.jpg",
+        alt: "Pantalla de la cámara de QR Libre con el mensaje Escanea el QR del comprobante de Nequi o Daviplata.",
+        width: 720,
+        height: 1513
+      }
+    ]
+  },
+  {
+    title: "Mirá el resultado",
+    body: [
+      "Si el pago es nuevo, la app lo registra, lo suma al Historial y lo anuncia en voz alta. Muestra «Pago validado y registrado» con el monto.",
+      "Si el pago ya estaba registrado por correo, notificación o un escaneo previo, muestra «Pago duplicado» con el canal.",
+      "Si el QR no es el de un comprobante o el banco no lo reconoce, muestra «No se pudo validar el comprobante». Revisá que sea el QR del comprobante e intentá de nuevo.",
+      "Si el teléfono no está vinculado, te pide ir a Validación. Para validar el QR también necesitás internet."
+    ]
+  },
+  {
+    title: "Si no podés usar la cámara, validá una foto",
+    body: [
+      "Tocá Validar comprobante y después Validar foto del comprobante.",
+      "Elegí una foto nítida donde se vean el valor, la fecha y el banco. La app lee la foto en el teléfono, sin subirla, y la compara con los avisos de pago recibidos cerca de esa fecha y hora (con un margen de 5 minutos).",
+      "Si coincide con un pago recibido, muestra «Pago confirmado por aviso» con el monto y el canal (correo o notificación). Si no coincide, «No se encontró el pago»; si la foto no se lee, «No se pudo leer el comprobante»."
+    ],
+    images: [
+      {
+        src: "/qr-libre/comprobante/paso-4-aviso-fecebffe6052.png",
+        alt: "Diálogo de QR Libre con el título Pago confirmado por aviso y el texto Coincide con el pago recibido de $ 200,00 (correo).",
+        width: 1000,
+        height: 688,
+        size: "md"
+      }
+    ]
+  }
+];
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    name: "Cómo validar un comprobante de Nequi o Daviplata con QR Libre",
+    description:
+      "Pasos para escanear el QR del comprobante de Nequi o Daviplata en QR Libre y validar el pago, o hacerlo con una foto del comprobante.",
+    inLanguage: "es-CO",
+    step: steps.map((step, index) => ({
+      "@type": "HowToStep",
+      position: index + 1,
+      name: step.title,
+      text: step.body.join(" ")
+    }))
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Inicio", item: `${site.url}/` },
+      { "@type": "ListItem", position: 2, name: "QR Libre", item: `${site.url}/qr-libre` },
+      { "@type": "ListItem", position: 3, name: "Validar comprobante", item: canonical }
+    ]
+  }
+];
+---
+<ProductLayout
+  title="Validar comprobante | Guía de QR Libre"
+  description="Paso a paso para escanear el QR del comprobante de Nequi o Daviplata en QR Libre y validar el pago, o hacerlo con una foto del comprobante."
+  canonical={canonical}
+  jsonLd={jsonLd}
+>
+  <section class="py-14 sm:py-16">
+    <div class="mx-auto max-w-3xl px-6">
+      <div class="reveal space-y-6">
+        <p class="text-xs font-medium uppercase tracking-[0.2em] text-muted">QR Libre</p>
+        <h1 class="font-display text-[clamp(2.5rem,6vw,4rem)] font-semibold leading-[0.98] tracking-[-0.03em] text-text">
+          Validar comprobante
+        </h1>
+        <p class="max-w-[65ch] text-lg leading-relaxed text-muted">
+          Si tu cliente te muestra el comprobante de <strong>Nequi o Daviplata</strong>, escaneá su QR con QR Libre
+          para validar el pago y registrarlo en tu historial. También podés validar una foto del comprobante.
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <Button href="#pasos">Empezar</Button>
+          <Button href="/qr-libre" variant="ghost">Volver a QR Libre</Button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-card py-12">
+    <div class="mx-auto max-w-3xl px-6">
+      <div class="reveal">
+        <h2 class="font-display text-xl font-semibold text-text">Antes de empezar</h2>
+        <p class="mt-4 max-w-[68ch] text-sm leading-relaxed text-muted">
+          Esta guía es para la <strong class="text-text">app oficial de QR Libre</strong>. La edición pública de
+          GitHub (full y lite) no incluye el botón Validar comprobante. Si no tenés la app oficial,
+          <a class="font-semibold text-lemon hover:underline" href={whatsappHref} target="_blank" rel="noopener">escribinos por WhatsApp</a>.
+        </p>
+        <ul class="mt-4 space-y-2 text-sm leading-relaxed text-muted">
+          <li>La app oficial de QR Libre, con el teléfono vinculado en Validación.</li>
+          <li>Conexión a internet en el teléfono.</li>
+          <li>El comprobante de Nequi o Daviplata que te mostró el cliente. Si no podés escanear el QR, sirve una foto nítida.</li>
+        </ul>
+        <p class="mt-4 max-w-[68ch] text-sm leading-relaxed text-muted">
+          Al validar el QR, el contenido viaja al servidor de ASSSIE SAS, que consulta la API de Nequi o Daviplata
+          para verificar el pago. No se guarda el QR crudo ni el nombre del pagador; si el pago es nuevo, se guarda
+          el monto, la fecha y la referencia.
+        </p>
+        <p class="mt-2 max-w-[68ch] text-sm leading-relaxed text-muted">
+          Las capturas son reales, de QR Libre en Android; el recuadro naranja marca dónde tocar.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="pasos" class="py-14 sm:py-16">
+    <div class="mx-auto max-w-3xl px-6">
+      <ol role="list" class="space-y-10">
+        {steps.map((step, index) => (
+          <li class="reveal grid gap-3 sm:grid-cols-[3rem_1fr]">
+            <span class="flex h-10 w-10 items-center justify-center rounded-full bg-lemon font-display text-lg font-semibold text-onLemon">
+              {index + 1}
+            </span>
+            <div class="space-y-2">
+              <h2 class="font-display text-lg font-semibold text-text">{step.title}</h2>
+              {step.body.map((line) => (
+                <p class="text-sm leading-relaxed text-muted">{line}</p>
+              ))}
+              {step.images?.length ? (
+                <div class="mt-4 space-y-4">
+                  {step.images.map((image) => (
+                    <figure
+                      class={`space-y-2 ${image.size === "sm" ? "mx-auto max-w-sm" : image.size === "md" ? "mx-auto max-w-xl" : ""}`}
+                    >
+                      <div class="overflow-hidden rounded-medium border border-divider bg-card">
+                        <img
+                          src={image.src}
+                          alt={image.alt}
+                          width={image.width}
+                          height={image.height}
+                          loading="lazy"
+                          class="h-auto w-full"
+                        />
+                      </div>
+                    </figure>
+                  ))}
+                </div>
+              ) : null}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="bg-card py-14 sm:py-16">
+    <div class="mx-auto max-w-3xl px-6">
+      <div class="reveal space-y-5">
+        <h2 class="font-display text-2xl font-semibold text-text sm:text-3xl">Si algo no funciona</h2>
+        <dl class="space-y-5 text-sm leading-relaxed text-muted">
+          <div>
+            <dt class="font-semibold text-text">No aparece el botón Validar comprobante</dt>
+            <dd>Estás usando la edición pública de QR Libre (full o lite). La validación de comprobantes está en la app oficial.</dd>
+          </div>
+          <div>
+            <dt class="font-semibold text-text">Dice que el teléfono no está vinculado</dt>
+            <dd>Entrá a Validación desde Ajustes y vinculá el correo del comercio. Sin ese paso la app no puede consultar el pago.</dd>
+          </div>
+          <div>
+            <dt class="font-semibold text-text">Dice No se pudo validar el comprobante</dt>
+            <dd>Revisá que sea el QR del comprobante de Nequi o Daviplata, que el pago exista y que el teléfono tenga internet. El banco no valida comprobantes de otras apps ni recibos inventados.</dd>
+          </div>
+          <div>
+            <dt class="font-semibold text-text">Dice Pago duplicado</dt>
+            <dd>Ese pago ya estaba registrado en el Historial por correo, notificación o un escaneo previo. La app indica de dónde lo tiene y no lo suma dos veces.</dd>
+          </div>
+          <div>
+            <dt class="font-semibold text-text">La foto dice No se pudo leer el comprobante</dt>
+            <dd>Usá una foto nítida donde se vean el valor, la fecha y el banco (Nequi o Daviplata). La foto se lee en el teléfono y no se sube.</dd>
+          </div>
+          <div>
+            <dt class="font-semibold text-text">La foto dice No se encontró el pago</dt>
+            <dd>La app compara el comprobante con los avisos de pago que ya recibió, cerca de esa fecha y hora. Si el aviso no llegó o no coincide, no lo confirma: revisá el movimiento en la app del banco.</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-14 sm:py-16">
+    <div class="mx-auto max-w-3xl px-6">
+      <div class="reveal space-y-4 rounded-medium bg-card px-5 py-5">
+        <h2 class="font-display text-lg font-semibold text-text">Qué guarda y qué no</h2>
+        <p class="text-sm leading-relaxed text-muted">
+          Al validar un comprobante, el contenido del QR viaja al servidor de ASSSIE SAS, que consulta la API de
+          Nequi o Daviplata para verificar el pago. No se guarda el QR crudo ni el nombre de quien pagó; si el pago
+          es nuevo, se guarda como observación con monto, fecha y referencia.
+        </p>
+        <p class="text-sm leading-relaxed text-muted">
+          La foto del comprobante se lee en el teléfono: no se sube a ningún servidor. Un aviso del banco o un
+          correo por sí solo sigue siendo una observación, no una confirmación; la validación del comprobante es la
+          que consulta al banco.
+        </p>
+        <p class="text-sm leading-relaxed text-muted">
+          El detalle está en la <a class="font-semibold text-lemon hover:underline" href="/qr-libre/privacidad">política de privacidad</a>.
+          Versión {qrlibre.version}. Si necesitás la app o ayuda con la instalación, mirá la
+          <a class="font-semibold text-lemon hover:underline" href="/qr-libre/instalar">guía de instalación</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</ProductLayout>
