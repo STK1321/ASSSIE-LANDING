@@ -239,7 +239,7 @@ mustContain("qr-libre receipt button", receiptGuide, "Validar comprobante");
 mustContain("qr-libre receipt camera option", receiptGuide, "Validar QR con cámara");
 mustContain("qr-libre receipt photo option", receiptGuide, "Validar foto del comprobante");
 mustContain("qr-libre receipt providers", receiptGuide, "Nequi o Daviplata");
-mustContain("qr-libre receipt official", receiptGuide, "app oficial");
+mustContain("qr-libre receipt official", receiptGuide, "desde la versión 0.8.22");
 mustContain("qr-libre receipt photo result", receiptGuide, "Pago confirmado por aviso");
 const receiptCaptures = [
   ...receiptGuide.matchAll(/<img\b[^>]*\bsrc="(\/qr-libre\/comprobante\/(paso-[0-9]+-[a-z]+)-[a-f0-9]{12}\.(?:png|jpg))"/g),
@@ -312,7 +312,8 @@ const app = productBlocks.find((b) => b["@type"] === "SoftwareApplication");
 if (!app) failures.push("qr-libre: no SoftwareApplication schema");
 else {
   if (app.isAccessibleForFree !== true) failures.push("SoftwareApplication.isAccessibleForFree must be true");
-  if (!("license" in app)) failures.push("SoftwareApplication needs a license");
+  // The full APK mixes the MIT core with proprietary receipt validation.
+  if ("license" in app) failures.push("SoftwareApplication must not claim a single license");
   if (app.codeRepository !== "https://github.com/ASSSIE-SAS/qr-libre") failures.push(`SoftwareApplication.codeRepository is ${app.codeRepository}`);
   if ("installUrl" in app) failures.push("SoftwareApplication must omit installUrl while the app is not installable");
 }

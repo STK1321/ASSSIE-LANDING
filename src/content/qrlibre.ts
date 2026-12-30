@@ -96,7 +96,7 @@ export const qrlibre: QrLibreContent = {
     {
       question: "¿Cuál me conviene?",
       answer:
-        "Si el banco o la billetera te avisa por notificación (Nequi, Bancolombia, Daviplata), usa la full. Si el aviso te llega por correo y lo puedes reenviar, usa la lite."
+        "Si el banco o la billetera te avisa por notificación (Nequi, Bancolombia, Daviplata), usa la full. Si el aviso te llega por correo y lo puedes reenviar, usa la lite. Validar comprobantes de Nequi o Daviplata solo está en la full."
     },
     {
       question: "¿Cómo llega un pago por correo a la app?",
@@ -141,7 +141,7 @@ export const qrlibre: QrLibreContent = {
     {
       question: "¿Necesito una cuenta o pagar?",
       answer:
-        "No. QR Libre es gratis, sin cuenta y sin anuncios. El código es abierto (MIT)."
+        "No. QR Libre es gratis, sin cuenta y sin anuncios. La base de la app es de código abierto (MIT); la validación de comprobantes es de ASSSIE."
     }
   ],
   repo: "https://github.com/ASSSIE-SAS/qr-libre",
@@ -150,7 +150,7 @@ export const qrlibre: QrLibreContent = {
       edition: "Full",
       title: `QR Libre ${VERSION} (full)`,
       detail:
-        "Escucha las notificaciones del teléfono y también puede anunciar los pagos que llegan por correo.",
+        "Escucha las notificaciones del teléfono y también puede anunciar los pagos que llegan por correo. Incluye validar comprobantes de Nequi o Daviplata.",
       url: fullUrl,
       note:
         "Android 8.0 o superior. Play Protect muestra el aviso de acceso a datos sensibles porque lee notificaciones."
