@@ -96,6 +96,16 @@ for (const [name, content] of pages) {
   }
 }
 
+// The CSP in vercel.json only runs scripts from files: an inline one is blocked
+// and its feature dies silently in production. JSON-LD is data, not a script.
+for (const [name, content] of pages) {
+  for (const [, attributes] of content.matchAll(/<script\b([^>]*)>/g)) {
+    if (!/\ssrc=/.test(attributes) && !attributes.includes("application/ld+json")) {
+      failures.push(`${name}: inline script blocked by the CSP`);
+    }
+  }
+}
+
 // The home canonical must be exact: a prefix would also match /qr-libre.
 mustContain("index canonical", home, `<link rel="canonical" href="${ORIGIN}/">`);
 

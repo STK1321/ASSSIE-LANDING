@@ -10,6 +10,10 @@ export default defineConfig({
   },
   site: "https://www.asssie.co",
   vite: {
+    // The CSP in vercel.json only runs scripts from files, so never inline them.
+    build: {
+      assetsInlineLimit: 0
+    },
     resolve: {
       alias: {
         "@": fileURLToPath(new URL("./src", import.meta.url))

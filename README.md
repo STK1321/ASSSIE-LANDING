@@ -2,7 +2,7 @@
 
 Sitio de ASSSIE: herramientas de software para el trabajo real. Construimos software para el comercio que cobra por QR y para la empresa chica que vive en tres Excel. QR Libre es la primera herramienta; el trabajo a medida es lo que vendemos.
 
-Sitio estático en Astro 4 + Tailwind 3. Sin backend, sin CMS y sin dependencias de runtime.
+Sitio estático en Astro 7 + Tailwind 3. Sin backend, sin CMS y sin dependencias de runtime.
 
 ## Rutas
 
