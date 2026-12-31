@@ -5,7 +5,7 @@ import { site } from "@/content/site";
 
 const canonical = `${site.url}/qr-libre/privacidad`;
 // Date of this text, not of the app release: update it when the policy changes.
-const updated = "2026-12-29";
+const updated = "2026-12-30";
 const updatedLabel = new Intl.DateTimeFormat("es-CO", {
   day: "numeric",
   month: "long",
@@ -34,7 +34,8 @@ const whatsappLabel = "+57 318 693 3354";
         </h1>
         <p class="max-w-[65ch] text-lg leading-relaxed text-muted">
           Qué lee la app, qué guarda y qué no hace. El texto de tus avisos queda en tu teléfono; si emparejas otro
-          dispositivo, solo el monto del pago y la app de origen salen por Bluetooth cifrados. La validación por correo
+          dispositivo, por Bluetooth y cifrados solo salen el monto del pago, la app de origen y, si es tu segunda
+          pantalla, tu QR de cobro, tu llave Bre-B, tu nombre y tu logo. La validación por correo
           y la cuenta personal son opcionales. La lite no lee notificaciones: trabaja solo con
           ese camino.
         </p>
@@ -90,9 +91,15 @@ const whatsappLabel = "+57 318 693 3354";
         <div class="reveal space-y-4">
           <h2 class="font-display text-2xl font-semibold tracking-[-0.01em] text-text sm:text-3xl">Qué sale del teléfono</h2>
           <p class="max-w-[68ch] text-base leading-relaxed text-muted">
-            Si emparejas un segundo teléfono o una pantalla externa, la app envía por Bluetooth solo el monto del pago y
-            la app de origen. El frame va cifrado con AES-128-GCM y un contador que impide repetirlo. Nunca sale el
+            Si emparejas un segundo teléfono o una pantalla externa, la app envía por Bluetooth el monto del pago y
+            la app de origen. Cada mensaje va cifrado con AES-128-GCM y un contador que impide repetirlo. Nunca sale el
             título ni el cuerpo de la notificación.
+          </p>
+          <p class="max-w-[68ch] text-base leading-relaxed text-muted">
+            Desde la versión 0.8.24, si ese teléfono es tu segunda pantalla, también recibe tu QR de cobro, tu llave
+            Bre-B, tu nombre y tu logo, para mostrarlos a quien te va a pagar. Van por el mismo enlace cifrado, de un
+            teléfono al otro, sin pasar por nuestros servidores. Al desemparejarlo allá, se borran de ese teléfono. La
+            edición lite no usa Bluetooth ni segunda pantalla.
           </p>
           <p class="max-w-[68ch] text-base leading-relaxed text-muted">
             La app se conecta por HTTPS a <code>api.asssie.co</code> para lo que tú actives: la cuenta personal, la

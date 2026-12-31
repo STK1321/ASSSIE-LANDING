@@ -56,7 +56,8 @@ export const qrlibre: QrLibreContent = {
     "Sigue anunciando con la pantalla apagada y la app cerrada; se reanuda al abrir y después de reiniciar el teléfono.",
     "Guarda el historial en el teléfono y muestra el total del día, que puedes ocultar con un toque.",
     "La pestaña Cuentas detecta tus cuentas de bancos y billeteras, muestra lo recibido y las salidas del mes y estima el 4×1000 de cada una; puedes marcar una sola cuenta como exenta.",
-    "Empareja un segundo teléfono como parlante: al conectar recibe los totales y los pagos ya registrados en el principal (monto, hora y app; nunca el texto del aviso).",
+    "Modo datáfono: el teléfono muestra solo tu QR, tu nombre y tu llave, y cada pago sale en grande.",
+    "En la full, empareja un segundo teléfono como segunda pantalla: muestra tu QR y anuncia los pagos. Tú decides si suenan los dos (recibe monto, hora y app; nunca el texto del aviso).",
     "Funciona sin cuenta, sin anuncios y sin mensualidad."
   ],
   notWhat: [
@@ -131,7 +132,7 @@ export const qrlibre: QrLibreContent = {
     {
       question: "¿El segundo teléfono ve lo mismo que el principal?",
       answer:
-        "Al conectar, el parlante recibe del principal los totales de hoy, la semana y el mes y los pagos ya registrados (monto, hora y app), nunca el texto del aviso. Historial muestra esos pagos sincronizados; Cuentas indica que las cuentas y el 4×1000 se ven en el celular principal. Al reconectar no duplica pagos y no vuelve a anunciar los viejos."
+        "Al conectar, la segunda pantalla recibe del principal tu QR, tu llave, tu nombre y tu logo, además de los totales de hoy, la semana y el mes y los pagos ya registrados (monto, hora y app), nunca el texto del aviso. Historial muestra esos pagos sincronizados; Cuentas indica que las cuentas y el 4×1000 se ven en el celular principal. Al reconectar no duplica pagos y no vuelve a anunciar los viejos."
     },
     {
       question: "¿Se actualiza sola?",
