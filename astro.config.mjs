@@ -1,9 +1,10 @@
 import { defineConfig } from "astro/config";
-import tailwind from "@astrojs/tailwind";
 import { fileURLToPath } from "url";
 
 export default defineConfig({
-  integrations: [tailwind({ applyBaseStyles: false })],
+  // Astro 7 drops the spaces next to inline tags by default ("jsx"), which
+  // glues words together. `true` keeps them.
+  compressHTML: true,
   build: {
     inlineStylesheets: "always"
   },
