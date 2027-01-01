@@ -1,11 +1,10 @@
 ---
 import ProductLayout from "@/layouts/ProductLayout.astro";
-import { qrlibre } from "@/content/qrlibre";
 import { site } from "@/content/site";
 
 const canonical = `${site.url}/qr-libre/privacidad`;
 // Date of this text, not of the app release: update it when the policy changes.
-const updated = "2026-12-30";
+const updated = "2027-01-01";
 const updatedLabel = new Intl.DateTimeFormat("es-CO", {
   day: "numeric",
   month: "long",
@@ -25,7 +24,7 @@ const whatsappLabel = "+57 318 693 3354";
       <div class="reveal space-y-6">
         <div role="note" class="max-w-[68ch] rounded-medium bg-card px-5 py-4 sm:px-6">
           <p class="text-sm font-semibold leading-relaxed text-text">
-            Esta política aplica a las dos ediciones de QR Libre, full y lite, en su versión {qrlibre.version}.
+            Esta política aplica a las dos ediciones de QR Libre, full y lite. Si algo cambia según la versión, lo indicamos.
           </p>
         </div>
         <p class="text-xs font-medium uppercase tracking-[0.2em] text-muted">QR Libre</p>
@@ -34,10 +33,10 @@ const whatsappLabel = "+57 318 693 3354";
         </h1>
         <p class="max-w-[65ch] text-lg leading-relaxed text-muted">
           Qué lee la app, qué guarda y qué no hace. El texto de tus avisos queda en tu teléfono; si emparejas otro
-          dispositivo, por Bluetooth y cifrados solo salen el monto del pago, la app de origen y, si es tu segunda
-          pantalla, tu QR de cobro, tu llave Bre-B, tu nombre y tu logo. La validación por correo
-          y la cuenta personal son opcionales. La lite no lee notificaciones: trabaja solo con
-          ese camino.
+          dispositivo, por Bluetooth y cifrados solo salen el monto del pago, la app de origen, la hora, el tipo de
+          aviso y, si es tu segunda pantalla, tu QR de cobro, tu llave Bre-B, tu nombre y tu logo. La validación por
+          correo y la cuenta personal son opcionales. La lite no lee notificaciones: trabaja solo con los avisos que
+          llegan por correo.
         </p>
         <p class="text-sm text-muted">
           Última actualización: <time datetime={updated}>{updatedLabel}</time>
@@ -70,12 +69,18 @@ const whatsappLabel = "+57 318 693 3354";
           <h2 class="font-display text-2xl font-semibold tracking-[-0.01em] text-text sm:text-3xl">Qué guarda</h2>
           <p class="max-w-[68ch] text-base leading-relaxed text-muted">
             El historial de avisos que arma con esas notificaciones o con los correos, y la lista de apps que activas.
-            Todo queda en tu teléfono.
+            Queda en tu teléfono; solo si lo aceptas, el banco, el valor y la hora de los pagos de tus notificaciones se
+            guardan también en tu cuenta.
           </p>
           <p class="max-w-[68ch] text-base leading-relaxed text-muted">
             Si activas la validación por correo, también guarda en el teléfono las observaciones que lee del backend.
-            Esa copia se borra al desconectar la validación. El servidor guarda las observaciones que ya llegaron por
+            Esa copia se borra al desvincular el teléfono. El servidor guarda las observaciones que ya llegaron por
             correo, el hash del token del dispositivo y el correo del comercio, para enviarte el código de vinculación.
+          </p>
+          <p class="max-w-[68ch] text-base leading-relaxed text-muted">
+            Desde la versión 0.8.25, para que un mismo celular no aparezca varias veces, el servidor también guarda un
+            código cifrado que lo reconoce solo dentro de tu comercio, junto con la edición de la app. No guardamos el
+            identificador original del teléfono ni lo usamos para publicidad.
           </p>
           <p class="max-w-[68ch] text-base leading-relaxed text-muted">
             De cada aviso del banco, el servidor guarda el banco, el monto, la fecha y la referencia. También guarda los
@@ -84,22 +89,22 @@ const whatsappLabel = "+57 318 693 3354";
           </p>
           <p class="max-w-[68ch] text-base leading-relaxed text-muted">
             Si desinstalas la app, Android borra esos datos del teléfono. El token del dispositivo se revoca con
-            “Desconectar”.
+            “Desvincular este teléfono” (“Desconectar” en las versiones anteriores a la 0.8.25).
           </p>
         </div>
 
         <div class="reveal space-y-4">
           <h2 class="font-display text-2xl font-semibold tracking-[-0.01em] text-text sm:text-3xl">Qué sale del teléfono</h2>
           <p class="max-w-[68ch] text-base leading-relaxed text-muted">
-            Si emparejas un segundo teléfono o una pantalla externa, la app envía por Bluetooth el monto del pago y
-            la app de origen. Cada mensaje va cifrado con AES-128-GCM y un contador que impide repetirlo. Nunca sale el
-            título ni el cuerpo de la notificación.
+            Si emparejas un segundo teléfono o una pantalla externa, la app envía por Bluetooth el monto del pago, la
+            app de origen, la hora y el tipo de aviso. Cada mensaje va cifrado con AES-128-GCM y un contador que impide
+            repetirlo. Nunca sale el título ni el cuerpo de la notificación.
           </p>
           <p class="max-w-[68ch] text-base leading-relaxed text-muted">
-            Desde la versión 0.8.24, si ese teléfono es tu segunda pantalla, también recibe tu QR de cobro, tu llave
-            Bre-B, tu nombre y tu logo, para mostrarlos a quien te va a pagar. Van por el mismo enlace cifrado, de un
-            teléfono al otro, sin pasar por nuestros servidores. Al desemparejarlo allá, se borran de ese teléfono. La
-            edición lite no usa Bluetooth ni segunda pantalla.
+            Si ese teléfono es tu segunda pantalla, también recibe tu QR de cobro, tu llave Bre-B, tu nombre y tu logo,
+            para mostrarlos a quien te va a pagar. Van por el mismo enlace cifrado, de un teléfono al otro, sin pasar
+            por nuestros servidores. Al desemparejarlo allá, se borran de ese teléfono. La full lo permite desde la
+            versión 0.8.24 y la lite, desde la 0.8.25.
           </p>
           <p class="max-w-[68ch] text-base leading-relaxed text-muted">
             La app se conecta por HTTPS a <code>api.asssie.co</code> para lo que tú actives: la cuenta personal, la
@@ -109,20 +114,42 @@ const whatsappLabel = "+57 318 693 3354";
             revocar desde la app.
           </p>
           <p class="max-w-[68ch] text-base leading-relaxed text-muted">
+            Si instalaste la app desde Google Play, las versiones nuevas llegan por Google Play. Si la descargaste de
+            esta página, llegan desde nuestro servidor cuando tú lo pides.
+          </p>
+          <p class="max-w-[68ch] text-base leading-relaxed text-muted">
             El código de 6 dígitos se envía a tu correo con Resend, que procesa la dirección del comercio y el código.
             Si agregas la dirección de ingesta como destino de reenvío en Gmail, Google manda una confirmación a esa
             dirección y el backend la reenvía a tu correo para que toques el enlace.
           </p>
           <p class="max-w-[68ch] text-base leading-relaxed text-muted">
-            Si escaneas el QR de un comprobante de Nequi o Daviplata, su contenido va al backend, que consulta a Nequi
-            o Daviplata para validarlo. No se guardan el QR ni el nombre de quien pagó; si el pago es nuevo, se
-            guardan el monto, la fecha y la referencia.
+            Si escaneas el QR de un comprobante de Nequi o Daviplata, su contenido va al backend, que consulta a esa
+            entidad para validarlo. Si eliges una foto, se lee en tu teléfono y la imagen no se envía. No se guardan el
+            QR ni el nombre de quien pagó; si el pago es nuevo, se guardan la entidad, el monto, la fecha y la
+            referencia.
+          </p>
+          <p class="max-w-[68ch] text-base leading-relaxed text-muted">
+            La entidad también dice quién recibió el pago: su nombre o sus iniciales y, a veces, los últimos 4 dígitos de
+            la cuenta. Se usa para comprobar que la plata te llegó a ti. Si registras esa cuenta como tuya, te enviamos un
+            código a tu correo con Resend, junto con el nombre de la cuenta. Al confirmarlo, el servidor guarda la entidad, el
+            nombre y los últimos 4 dígitos hasta que la cambies o elimines el comercio. Si no lo confirmas, se borra en unos 2
+            días. La cuenta de otra persona no se guarda con el pago.
+          </p>
+          <p class="max-w-[68ch] text-base leading-relaxed text-muted">
+            La lectura de la foto usa una herramienta de Google (ML Kit) que funciona en el teléfono: Google no recibe
+            la imagen ni el texto, pero sí puede recibir datos técnicos, como el modelo del teléfono, la versión de
+            Android y de la app, un identificador de la instalación, el rendimiento y los errores.
           </p>
           <p class="max-w-[68ch] text-base leading-relaxed text-muted">
             Solo con el teléfono vinculado, Google (Firebase) le asigna a la app un identificador para despertarla cuando
             llega un pago; ese aviso viaja vacío. La app también envía al backend un diagnóstico: el tipo y la traza del
             último fallo, la versión, el modelo del teléfono y el estado de los permisos, la batería y el parlante. Nunca
             incluye el texto de tus notificaciones. Al desvincular el teléfono deja de enviarse.
+          </p>
+          <p class="max-w-[68ch] text-base leading-relaxed text-muted">
+            También con el teléfono vinculado, la app crea una clave técnica y registra en el servidor la parte pública,
+            el nivel de seguridad del teléfono, la versión de la app y la última conexión. Sirve para comprobar que las
+            peticiones vienen de la app oficial. La parte privada nunca sale del teléfono.
           </p>
         </div>
 
@@ -134,10 +161,25 @@ const whatsappLabel = "+57 318 693 3354";
           </p>
           <p class="max-w-[68ch] text-base leading-relaxed text-muted">
             Desde la versión 0.8.22 también guarda tu foto de perfil, si eliges una, el tema, las horas del turno y si
-            ocultas el saldo, para que aparezcan en los teléfonos donde entres con tu cuenta. La foto se envía reducida y
-            sin datos de ubicación, y solo la recibe quien entra con esa cuenta. En las versiones anteriores, la foto se
-            queda en el teléfono. No se suben los pagos leídos de las notificaciones, el parlante emparejado ni tu clave
+            ocultas el saldo, para que aparezcan en los teléfonos donde entres con tu cuenta. La foto se envía reducida
+            y sin datos de ubicación, y solo la recibe quien entra con esa cuenta. En las versiones anteriores, la foto
+            se queda en el teléfono. No se suben el texto de tus notificaciones, el parlante emparejado ni tu clave
             Bre-B.
+          </p>
+          <p class="max-w-[68ch] text-base leading-relaxed text-muted">
+            Desde la versión 0.8.25, en la edición full puedes aceptar que los pagos que la app lee de las
+            notificaciones de tu banco se guarden en tu cuenta, para verlos en los otros dispositivos donde entres con
+            ella. Está apagado hasta que lo aceptes. Se envían el banco, el valor y la hora de cada pago; no se envían
+            el texto de la notificación, nombres ni números de cuenta. El detalle se guarda 90 días. Puedes apagarlo
+            cuando quieras en Ajustes: no se envían pagos nuevos, y los ya enviados se conservan hasta cumplir 90 días y
+            siguen en tus estadísticas. Si quieres que los borremos antes, retira tu autorización en la app o escríbenos
+            a hola@asssie.co.
+          </p>
+          <p class="max-w-[68ch] text-base leading-relaxed text-muted">
+            Con tu cuenta también te mostramos cómo le fue a tu negocio cada mes: cuánto recibiste por día, hora y
+            banco, sumando los pagos que llegaron por correo y, si lo aceptaste, por notificación. Esos totales no
+            llevan nombres, referencias ni números de cuenta, y se guardan mientras tengas la cuenta. Solo los ve quien
+            entra con ella: no los usamos para comparar negocios ni los compartimos.
           </p>
           <p class="max-w-[68ch] text-base leading-relaxed text-muted">
             Puedes borrarla desde <strong>Mi cuenta → Eliminar cuenta</strong> o pedirlo sin la app. Los pasos y lo que se
@@ -159,9 +201,10 @@ const whatsappLabel = "+57 318 693 3354";
             “observado por correo”, nunca como pago confirmado. No se envía el contenido de tus notificaciones.
           </p>
           <p class="max-w-[68ch] text-base leading-relaxed text-muted">
-            Puedes desconectar el teléfono y revocar el token desde <strong>Ajustes → Validación reforzada</strong>. Si
-            usas “Borrar solo de este teléfono”, la copia local se borra pero el token puede seguir activo en el
-            servidor; usa “Desconectar” con internet para revocarlo.
+            Puedes desvincular el teléfono y revocar el token desde <strong>Ajustes → Avisos por correo → Desvincular
+            este teléfono</strong>, con internet. En las versiones anteriores a la 0.8.25, está en <strong>Ajustes →
+            Validación reforzada</strong> y el botón se llama “Desconectar”; “Borrar solo de este teléfono” borra la
+            copia local, pero el token puede seguir activo en el servidor.
           </p>
         </div>
 
@@ -215,8 +258,8 @@ const whatsappLabel = "+57 318 693 3354";
             desinstala QR Libre y Android borra sus datos del teléfono.
           </p>
           <p class="max-w-[68ch] text-base leading-relaxed text-muted">
-            Si activaste la validación por correo, “Desconectar” revoca el token y borra la copia local. “Borrar solo de
-            este teléfono” borra la copia local sin revocar el token.
+            Si activaste la validación por correo, “Desvincular este teléfono” revoca el token y borra la copia local.
+            En las versiones anteriores a la 0.8.25 ese botón se llama “Desconectar”.
           </p>
         </div>
 
@@ -233,6 +276,13 @@ const whatsappLabel = "+57 318 693 3354";
             </li>
             <li>Cuenta personal, con tu foto y tus preferencias: hasta que la elimines.</li>
             <li>Correo del comercio y token del teléfono: hasta 30 días después de revocarlos.</li>
+            <li>Código que reconoce el celular: mientras esté vinculado y hasta 30 días después.</li>
+            <li>
+              Clave de comprobación de la app oficial: mientras el teléfono esté vinculado y hasta 30 días después.
+            </li>
+            <li>
+              Copias de seguridad cifradas: hasta 14 días. Un dato eliminado puede seguir en ellas durante ese plazo.
+            </li>
             <li>El correo completo que reenvías no se guarda: se lee el pago y se descarta.</li>
           </ul>
         </div>
@@ -244,9 +294,13 @@ const whatsappLabel = "+57 318 693 3354";
             del visitante y datos del navegador.
           </p>
           <p class="max-w-[68ch] text-base leading-relaxed text-muted">
-            El servidor de QR Libre lo opera {site.name}. Se apoya en Cloudflare para recibir los correos que reenvías, en
-            Resend para enviar los códigos, en Google (Firebase) para el aviso que despierta la app y en Nequi o Daviplata
-            para validar comprobantes.
+            El servidor de QR Libre lo opera {site.name} en la nube de Oracle. La base de datos está en Bogotá,
+            Colombia. La recepción de correos y una copia cifrada de respaldo están en Estados Unidos.
+          </p>
+          <p class="max-w-[68ch] text-base leading-relaxed text-muted">
+            También se apoya en Cloudflare para recibir los correos que reenvías, en Resend para enviar los códigos, en
+            Google para el aviso que despierta la app (Firebase) y para leer la foto del comprobante en el teléfono (ML Kit),
+            y en Nequi o Daviplata para validar comprobantes.
           </p>
           <p class="max-w-[68ch] text-base leading-relaxed text-muted">
             Un reporte de fallo también puede abrirse como incidencia en el repositorio público de QR Libre en GitHub.
