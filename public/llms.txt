@@ -41,7 +41,7 @@ Instalá QR Libre full, activá el acceso a notificaciones y elegí las apps de 
 No. QR Libre solo avisa que llegó una notificación o un correo del banco; no consulta saldos, no se conecta a tu cuenta bancaria y no reemplaza el comprobante.
 
 ### ¿QR Libre puede validar un comprobante de Nequi o Daviplata?
-Sí, en la app oficial. Podés escanear el QR del comprobante o validar una foto; la app consulta a Nequi o Daviplata para verificar el pago y lo registra en el historial. No se guarda el QR crudo ni el nombre del pagador. La edición pública de GitHub no incluye esta función.
+Sí, en la app oficial. Podés escanear el QR del comprobante o validar una foto; la app consulta a Nequi o Daviplata para verificar el pago, comprueba que le llegó a una de tus cuentas y lo registra en el historial. No se guarda el QR crudo ni el nombre del pagador. La edición pública de GitHub no incluye esta función.
 
 ### ¿Es gratis y pide cuenta?
 Es gratis, sin anuncios y sin mensualidad. La cuenta personal es opcional y se puede eliminar. La base de la app es de código abierto (MIT); la validación de comprobantes es de ASSSIE. La APK está firmada.
