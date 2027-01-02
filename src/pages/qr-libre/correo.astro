@@ -212,11 +212,12 @@ const outlookSteps: Step[] = [
     ]
   },
   {
-    title: "Opcional: reenviá solo los avisos del banco",
+    title: "Opcional: redirigí solo los avisos del banco",
     body: [
       "Entrá a Configuración → Correo → Reglas y creá una regla nueva.",
-      "Poné como condición el remitente del banco (De contiene) y como acción Redirigir a o Reenviar a, con tu dirección de ingesta.",
-      "Guardá la regla. Si aparece Redirigir a, usalo para que las respuestas sigan yendo al banco; si no, usá Reenviar a."
+      "Poné como condición el remitente del banco (De contiene) y como acción Redirigir a, con tu dirección de ingesta.",
+      "Usá Redirigir a, no Reenviar a: Reenviar a cambia el remitente a tu cuenta y el aviso se descarta; Redirigir conserva el remitente y las firmas del banco.",
+      "Guardá la regla."
     ],
     images: [
       {
@@ -231,8 +232,8 @@ const outlookSteps: Step[] = [
     title: "Probá que llegue",
     body: [
       "Hacé una transferencia o un pago de prueba por un monto bajo.",
-      "Cuando entre un pago, Outlook reenvía el aviso solo y la app lo dice en voz alta.",
-      "No uses Reenviar a mano: cambia el remitente y el aviso se descarta. En la app, activá Anunciar pagos por correo para escucharlo con la pantalla apagada."
+      "Cuando entre un pago, Outlook manda el aviso solo y la app lo dice en voz alta.",
+      "No uses Reenviar (ni a mano ni como acción de la regla): cambia el remitente y el aviso se descarta. En la app, activá Anunciar pagos por correo para escucharlo con la pantalla apagada."
     ]
   }
 ];
@@ -441,8 +442,8 @@ const outlookSteps: Step[] = [
             <dd>Completá lo que pide Microsoft y volvé a Guardar. En Outlook.com el reenvío puede aparecer como Correo → Reenvío e IMAP.</dd>
           </div>
           <div>
-            <dt class="font-semibold text-text">Reenvié un correo a mano y no suena</dt>
-            <dd>Reenviar a mano cambia el remitente a tu Gmail u Outlook y el aviso se descarta. Usá el reenvío automático del paso 3 y, si querés filtrar por banco, el filtro o la regla del paso 5.</dd>
+            <dt class="font-semibold text-text">Reenvié un correo a mano (o usé la regla Reenviar a) y no suena</dt>
+            <dd>Reenviar a mano o con la regla Reenviar a cambia el remitente a tu Gmail u Outlook y el aviso se descarta. En Outlook la regla tiene que ser Redirigir a. Usá el reenvío automático del paso 4 y, si querés filtrar por banco, la regla con Redirigir a del paso 6.</dd>
           </div>
           <div>
             <dt class="font-semibold text-text">La app no dice nada</dt>
