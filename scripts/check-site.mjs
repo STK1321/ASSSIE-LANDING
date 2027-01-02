@@ -197,6 +197,7 @@ mustContain("qr-libre email outlook url", emailGuide, "outlook.live.com/mail");
 mustContain("qr-libre email outlook forwarding", emailGuide, "Habilitar el reenvío");
 mustContain("qr-libre email outlook menu", emailGuide, "Reenvío e IMAP");
 mustContain("qr-libre email outlook rules", emailGuide, "Agregar regla");
+mustContain("qr-libre email outlook redirect rule", emailGuide, "Redirigir a, no Reenviar a");
 mustContain("qr-libre email Nequi sender", emailGuide, "notificaciones@nequi.com.co");
 mustContain("qr-libre email BBVA sender", emailGuide, "notificacionesBreB@bbva.com");
 const outlookCaptures = [
